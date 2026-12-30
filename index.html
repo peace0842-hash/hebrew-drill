@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>히브리어 변화형 10분</title>
+<meta name="description" content="성경 히브리어 동사 변화형을 하루 10분씩 30일 동안 익히는 연습 앱. 강동사 5일, 약동사 25일. 변화표 낭송과 실제 구약 본문 파싱 퀴즈, 백지 쓰기로 익힙니다.">
+<meta name="theme-color" content="#27469a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="히브리어 10분">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+Hebrew:wght@400;600&display=swap">
+<style>
+/* 설계: 필사 노트. 차가운 종이 바탕에 청금석 잉크, 파싱 대상에만 형광펜. 한 단 640px, 휴대폰 우선. */
+:root{
+  --bg:#f2f4ef; --surface:#ffffff; --ink:#1b2130; --muted:#5d6676; --line:#d8dcd2;
+  --accent:#27469a; --accent-ink:#ffffff; --soft:#e8ecf6; --mark:#ffe082;
+  --good:#1c7a4c; --warn:#a8700a; --bad:#b23a2e;
+  --f-body:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  --f-display:'Gowun Batang','Nanum Myeongjo','AppleMyungjo',serif;
+  --f-he:'Noto Serif Hebrew','SBL Hebrew','Ezra SIL','Times New Roman','Arial Hebrew',serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11141b; --surface:#1a1f29; --ink:#e7e9ef; --muted:#9aa2b1; --line:#2d3441;
+  --accent:#93b1ff; --accent-ink:#0f1424; --soft:#222a3b; --mark:#6b5410;
+  --good:#5fcf97; --warn:#e5b454; --bad:#ff8f80; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#11141b; --surface:#1a1f29; --ink:#e7e9ef; --muted:#9aa2b1; --line:#2d3441;
+  --accent:#93b1ff; --accent-ink:#0f1424; --soft:#222a3b; --mark:#6b5410;
+  --good:#5fcf97; --warn:#e5b454; --bad:#ff8f80; color-scheme:dark; }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.he{font-family:var(--f-he);font-size:1.25em;line-height:1.5;unicode-bidi:isolate}
+
+/* 틀 */
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 96px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:18px 0 10px}
+.brand{font-family:var(--f-display);font-weight:700;font-size:1.15rem;margin:0;letter-spacing:-.01em}
+.sync{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--muted);display:inline-block}
+.sync.on i{background:var(--good)} .sync.err i{background:var(--bad)}
+a.sync{text-decoration:none;padding:6px 0}
+.good{color:var(--good)} .bad{color:var(--bad)}
+.h-sm{font-family:var(--f-body);font-size:.95rem;font-weight:600}
+input[type=password],input[type=url],textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+textarea{font-size:.8rem;font-family:ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.howto{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;line-height:1.6}
+.howto a,.card a{color:var(--accent)}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:5}
+.tabs div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tabs a{padding:12px 4px 14px;text-align:center;text-decoration:none;color:var(--muted);font-size:.9rem;font-weight:500;border-top:2px solid transparent;margin-top:-1px}
+.tabs a[aria-current="page"]{color:var(--accent);border-top-color:var(--accent)}
+body.in-session .tabs{display:none}
+body.in-session .wrap{padding-bottom:32px}
+
+/* 공통 조각 */
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;letter-spacing:-.01em;margin:0}
+h1{font-size:1.7rem;line-height:1.3}
+h2{font-size:1.1rem;margin:28px 0 10px}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.rowx{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 16px;font-weight:500;min-height:44px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.primary:disabled{opacity:.4;cursor:default}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted);padding-left:6px;padding-right:6px}
+.btn.wide{width:100%}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--accent)}
+
+/* 오늘 */
+.today .eyebrow{font-size:.86rem;font-weight:600;color:var(--accent);margin-bottom:4px}
+.today .sub{color:var(--muted);margin-top:2px}
+.plan{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.plan li{border-left:2px solid var(--line);padding:2px 0 2px 10px;font-size:.84rem;color:var(--muted)}
+.plan b{display:block;color:var(--ink);font-weight:600;font-size:.95rem}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.fig b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums;font-family:var(--f-display)}
+.fig span{font-size:.8rem;color:var(--muted)}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:7.2em 1fr 3.6em;gap:10px;align-items:center;font-size:.88rem}
+.bar .track{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar .fill{height:100%;border-radius:99px;background:var(--good)}
+.bar.mid .fill{background:var(--warn)} .bar.low .fill{background:var(--bad)}
+.bar .num{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* 과정 */
+.day{display:grid;grid-template-columns:2.2em 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.day .no{font-family:var(--f-display);font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;text-align:center}
+.day .t{font-weight:600;line-height:1.35}
+.day .s{font-size:.84rem;color:var(--muted)}
+.day .st{font-size:.78rem;font-weight:600;color:var(--muted)}
+.day.done .st{color:var(--good)} .day.now{border-color:var(--accent)} .day.now .st,.day.now .no{color:var(--accent)}
+
+/* 변화표 */
+.tbl{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tbl header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tbl h3{font-family:var(--f-body);font-size:.95rem;font-weight:600}
+.tbl .veil-btn{font-size:.8rem;border:1px solid var(--line);background:transparent;border-radius:99px;padding:4px 11px;min-height:32px;white-space:nowrap}
+.tbl .veil-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tbl .scroll{overflow-x:auto}
+.tbl table{border-collapse:collapse;width:100%}
+.tbl td,.tbl th{padding:7px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th{font-size:.78rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.tbl td.lab{font-size:.88rem;color:var(--muted);white-space:nowrap}
+.tbl td.h{text-align:right;font-family:var(--f-he);font-size:1.5rem;line-height:1.45;white-space:nowrap}
+.tbl.grid td.h{font-size:1.3rem}
+.tbl.grid td.lab{white-space:normal;min-width:4.6em;line-height:1.4}
+.tbl.grid td,.tbl.grid th{padding-left:10px;padding-right:10px}
+.tbl tr.gap td{border-top:3px double var(--line)}
+.tbl td.h.hid{color:transparent;cursor:pointer;position:relative}
+.tbl td.h.hid::after{content:"눌러서 확인";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-family:var(--f-body);font-size:.78rem;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:2px 9px}
+.tbl.grid td.h.hid::after{content:"?";padding:2px 12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 13px;font-size:.88rem;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+/* 세션 */
+.sess-top{display:flex;align-items:center;gap:10px;padding:14px 0 6px}
+.stepper{list-style:none;display:flex;gap:4px;margin:0;padding:0;flex:1;min-width:0}
+.stepper li{flex:1;font-size:.74rem;color:var(--muted);border-top:3px solid var(--line);padding-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stepper li.on{border-top-color:var(--accent);color:var(--accent);font-weight:600}
+.stepper li.past{border-top-color:var(--accent)}
+.clock{font-variant-numeric:tabular-nums;font-size:.86rem;color:var(--muted);white-space:nowrap}
+.clock.over{color:var(--warn)}
+.lead{font-size:.86rem;color:var(--muted);margin:10px 0 12px}
+.prin{font-size:1.02rem;line-height:1.85;max-width:34em}
+.prin + .prin{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.foot{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:18px}
+
+/* 파싱 카드 */
+.q-ref{font-size:.84rem;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.q-ctx{direction:rtl;text-align:right;font-family:var(--f-he);font-size:1.35rem;line-height:1.9;margin-top:6px}
+.q-ctx mark{background:var(--mark);color:inherit;border-radius:5px;padding:0 5px}
+.q-word{direction:rtl;text-align:center;font-family:var(--f-he);font-size:2.9rem;line-height:1.5;margin:6px 0 2px}
+.q-word .pre{color:var(--muted)}
+.q-group{margin-top:14px}
+.q-group h3{font-family:var(--f-body);font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:6px}
+.q-group h3 .hint{font-weight:400;margin-left:6px}
+.opts{display:grid;gap:6px}
+.opts.c4{grid-template-columns:repeat(4,1fr)} .opts.c3{grid-template-columns:repeat(3,1fr)} .opts.c5{grid-template-columns:repeat(5,1fr)}
+.opt{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 4px;min-height:44px;font-size:.9rem;line-height:1.25}
+.opt.he{font-size:1.4rem;padding:2px 4px}
+.opt[aria-pressed="true"]{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.opt.right{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good);color:var(--good);font-weight:600}
+.opt.wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.verdict{margin-top:16px;border-radius:12px;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--good);background:var(--surface)}
+.verdict.no{border-left-color:var(--bad)}
+.verdict .v-head{font-weight:600}
+.verdict .parse{font-size:1.02rem;margin-top:4px}
+.verdict ul{margin:8px 0 0;padding-left:1.1em;font-size:.92rem;color:var(--muted)}
+.verdict li + li{margin-top:3px}
+.missed{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;font-size:.92rem}
+.missed .he{font-size:1.4rem}
+.note{font-size:.8rem;color:var(--muted);margin-top:28px;line-height:1.7}
+.note a{color:inherit}
+@media (max-width:420px){
+  h1{font-size:1.45rem} .plan{grid-template-columns:repeat(2,1fr)} .q-word{font-size:2.5rem}
+  .opts.c5{grid-template-columns:repeat(5,1fr)} .opt{font-size:.84rem} .tbl td,.tbl th{padding:7px 10px}
+  .bar{grid-template-columns:6.4em 1fr 3.2em}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="brand">히브리어 변화형 10분</p>
+    <a class="sync" id="sync" href="#sync"><i></i><span>이 기기에만 저장</span></a>
+  </header>
+  <main id="app"></main>
+</div>
+<nav class="tabs" aria-label="화면"><div>
+  <a href="#today">오늘</a><a href="#course">30일 과정</a><a href="#tables">변화표</a><a href="#practice">연습</a><a href="#sync">저장</a>
+</div></nav>
+<script src="config.js"></script>
+<script type="application/json" id="lessons">{"classes":[["strong","강동사"],["g1","I-후음 · I-א"],["g2","II-후음"],["g3","III-후음"],["a3","III-א"],["n1","I-נ"],["y1","I-י"],["h3","III-ה"],["w2","II-ו/י"],["gem","쌍동근"],["dbl","이중 약동사"]],"days":[{"cls":"strong","title":"칼 완료 · 미완료","sub":"강동사로 기준선 잡기","principle":["익숙한 순서 그대로 갑니다. 3남단, 3여단, 2남단, 2여단, 1단, 이어서 복수.","완료 접미어는 인칭대명사의 꼬리입니다. {{אַתָּה}} → {{קָטַלְתָּ}}, {{אֲנִי}} → {{קָטַלְתִּי}}, {{אֲנַחְנוּ}} → {{קָטַלְנוּ}}.","미완료 접두어는 단수 {{י ת ת ת א}}, 복수 {{י ת ת ת נ}}. 앞으로 만날 모든 약동사는 이 뼈대에서 모음만 달라집니다."],"tables":["qal_pf","qal_impf"],"write":"qal_pf","pool":[{"k":["strong"],"s":["q"],"g":["PF","IMPF","WAYY"]}]},{"cls":"strong","title":"칼 명령 · 부정사 · 분사","sub":"명사·형용사 어미와 함께","principle":["명령형은 미완료 2인칭에서 접두어를 뗀 꼴입니다. {{תִּקְטֹל}} → {{קְטֹל}}.","부정사 연계형은 명령 2남단과 같은 꼴이고, 보통 {{לְ}}와 함께 나옵니다.","분사는 동사에서 나온 형용사입니다. 명사·형용사의 어미 네 개가 그대로 붙습니다."],"tables":["qal_imv","qal_ptc","g_qal_rest","g_noun"],"write":"qal_ptc","pool":[{"k":["strong"],"s":["q"],"g":["IMV","PTC","INF"]}]},{"cls":"strong","title":"니팔 · 피엘","sub":"식별 표지 익히기","principle":["니팔 완료와 분사는 {{נ}} 접두입니다. 미완료·명령·부정사에서는 그 {{נ}}이 첫 어근에 동화되어 다게쉬가 되고, 그 아래 카메츠가 옵니다. {{יִקָּטֵל}}.","피엘은 둘째 어근의 다게쉬가 표지입니다. 완료는 첫 모음 히렉, 미완료는 접두어 슈바. {{קִטֵּל}}, {{יְקַטֵּל}}.","인칭 접두어와 접미어는 칼과 같습니다. 새로 외울 것은 어간 모양뿐입니다."],"tables":["niph_pf","niph_impf","piel_pf","piel_impf"],"write":"niph_impf","pool":[{"k":["strong"],"s":["N","p"]}]},{"cls":"strong","title":"히필 · 호팔 · 푸알 · 히트파엘","sub":"일곱 어간 한눈에","principle":["히필 완료는 {{הִ}} 접두, 미완료는 접두어 파타흐, 어간 모음은 히렉 요드입니다. 완료 1·2인칭에서는 히렉 요드가 파타흐로 짧아집니다. {{הִקְטַלְתָּ}}.","호팔은 접두어 아래 o/u 소리, 푸알은 둘째 어근 다게쉬에 u 소리, 히트파엘은 {{הִתְ}} 접두입니다.","파생 어간의 분사는 니팔만 빼고 모두 {{מ}}으로 시작합니다."],"tables":["hiph_pf","hiph_impf","g_stems"],"write":"hiph_pf","pool":[{"k":["strong"],"s":["h","H","P","t"]}]},{"cls":"strong","title":"강동사 종합과 약동사 지도","sub":"세 가지 원리 미리 보기","principle":["약동사 표를 따로 외우지 않습니다. 강동사 뼈대에 세 가지 원리를 얹습니다.","하나. 후음 문자 {{א ה ח ע}} 와 {{ר}} 는 다게쉬를 거부하고, 단순 슈바 대신 합성 슈바를 받고, a 모음을 좋아합니다.","둘. {{נ}}은 모음 없이 자음 앞에 서면 그 자음에 동화됩니다. 셋. {{י ו ה}} 는 탈락하거나 모음으로 변합니다."],"tables":["g_stems"],"write":"qal_impf","pool":[{"k":["strong"]}],"review":true},{"cls":"g1","title":"I-후음 칼","sub":"עָמַד","principle":["완료는 거의 규칙입니다. 2인칭 복수에서만 슈바 자리에 하텝 파타흐가 옵니다. {{עֲמַדְתֶּם}}.","미완료는 접두어 모음이 파타흐로 낮아지고 후음 아래 하텝 파타흐가 옵니다. {{יַעֲמֹד}}. 1단만 세골 계열입니다. {{אֶעֱמֹד}}.","어미가 붙어 슈바 둘이 만나면 하텝이 온전한 모음이 됩니다. {{תַּעַמְדִי}}, {{יַעַמְדוּ}}."],"tables":["gut1_pf","gut1_impf","g_gut1"],"write":"gut1_impf","pool":[{"r":["עמד","עבד","עזב","חזק","אהב"],"s":["q"]}]},{"cls":"g1","title":"I-א와 I-후음 파생 어간","sub":"אָמַר · אָכַל","principle":["{{אמר אכל אבד אבה אפה}} 다섯 동사는 칼 미완료에서 접두어가 홀렘이 되고 알렙은 소리가 없습니다. {{יֹאמַר}}.","1단은 알렙을 하나만 씁니다. {{אֹמַר}}. 바브연속은 강세가 앞으로 가서 {{וַיֹּאמֶר}}, 부정사는 {{לֵאמֹר}}.","I-후음 니팔 미완료는 후음이 다게쉬를 받지 못해 접두어 히렉이 체레로 길어집니다. {{יֵאָסֵף}}. 히필 완료는 {{הֶעֱמִיד}}."],"tables":["alef1_impf","g_alef1"],"write":"alef1_impf","pool":[{"r":["אמר","אכל"]},{"k":["g1"],"s":["N","h","H"]}]},{"cls":"g2","title":"II-후음","sub":"בָּחַר · בֵּרֵךְ","principle":["소리 나는 슈바 자리에 하텝 파타흐가 옵니다. {{בָּחֲרָה}}, {{בָּחֲרוּ}}, {{יִבְחֲרוּ}}.","미완료와 명령의 어간 모음은 a입니다. {{יִבְחַר}}, {{בְּחַר}}.","피엘에서는 다게쉬를 받지 못합니다. {{א}}와 {{ר}} 앞에서는 앞 모음이 길어지고({{בֵּרֵךְ}}, {{יְבָרֵךְ}}), {{ה ח ע}} 앞에서는 모음이 그대로 남습니다({{נִחַם}}, {{מִהַר}})."],"tables":["gut2_pf","gut2_impf","g_gut2"],"write":"gut2_pf","pool":[{"k":["g2"]}]},{"cls":"g3","title":"III-후음","sub":"שָׁלַח · שָׁמַע","principle":["미완료와 명령의 어간 모음이 a입니다. {{יִשְׁלַח}}, {{שְׁמַע}}.","긴 모음 뒤 단어 끝의 {{ח}} 와 {{ע}} 앞에는 숨은 파타흐가 끼어듭니다. {{שֹׁלֵחַ}}, {{שָׁלוּחַ}}, {{הִשְׁמִיעַ}}.","완료 2여단은 {{שָׁלַחַתְּ}}. 후음 아래 슈바 대신 파타흐가 옵니다."],"tables":["gut3_pf","gut3_impf","g_gut3"],"write":"gut3_impf","pool":[{"k":["g3"]}]},{"cls":"a3","title":"III-א","sub":"מָצָא","principle":["알렙이 음절을 닫으면 소리가 없어지고 앞 모음이 길어집니다. {{מָצָא}}, {{מָצָאתָ}}, {{יִמְצָא}}.","알렙 뒤의 {{ת}} 에는 다게쉬가 없습니다. 여성 복수 미완료는 세골입니다. {{תִּמְצֶאנָה}}.","파생 어간 완료 1·2인칭과 상태동사는 체레입니다. {{נִמְצֵאתִי}}, {{מִלֵּאתִי}}, {{שָׂנֵאתִי}}."],"tables":["alef3_pf","alef3_impf","g_alef3"],"write":"alef3_pf","pool":[{"k":["a3"]}]},{"cls":"g1","title":"후음 · 알렙 동사 복습","sub":"네 유형 가려내기","principle":["접두어가 파타흐나 세골이고 다음 글자에 하텝이 있으면 I-후음입니다. {{יַעֲמֹד}}, {{יֶחֱזַק}}.","접두어가 홀렘이고 다음이 알렙이면 I-א입니다. {{יֹאכַל}}. 단어 끝에 숨은 파타흐가 있으면 III-후음입니다. {{שֹׁמֵעַ}}.","소리 없는 알렙 앞에 긴 모음이 있고 뒤 {{ת}} 에 다게쉬가 없으면 III-א입니다. {{קָרָאתָ}}."],"tables":["gut1_impf","alef3_pf"],"write":"gut1_impf","pool":[{"k":["g1","g2","g3","a3"]}],"review":true},{"cls":"n1","title":"I-נ 칼","sub":"נָפַל · נָגַשׁ","principle":["접두어가 붙으면 {{נ}}이 모음 없이 닫히고 뒤 자음에 동화됩니다. {{יִנְפֹּל}} 이 아니라 {{יִפֹּל}}. 다게쉬가 사라진 {{נ}}의 흔적입니다.","완료와 분사에는 접두어가 없으므로 {{נ}}이 그대로 보입니다. {{נָפַל}}, {{נֹפֵל}}.","미완료 모음이 o인 동사는 명령과 부정사에 {{נ}}을 지킵니다({{נְפֹל}}). a인 동사는 명령에서 {{נ}}이 떨어지고 부정사에 {{ת}}가 붙습니다({{גַּשׁ}}, {{גֶּשֶׁת}})."],"tables":["n1_impf","g_n1"],"write":"n1_impf","pool":[{"r":["נפל","נגשׁ","נגע","נסע"],"s":["q"]}]},{"cls":"n1","title":"נָתַן · לָקַח","sub":"가장 자주 만나는 두 동사","principle":["{{נתן}}은 첫 {{נ}}도 끝 {{נ}}도 동화됩니다. {{נָתַתָּ}}, {{נָתַנּוּ}}, {{יִתֵּן}}.","명령은 {{תֵּן}}, 부정사는 {{תֵּת}}. {{לְ}}가 붙으면 {{לָתֵת}}.","{{לקח}}는 {{ל}}이 {{נ}}처럼 행동합니다. {{יִקַּח}}, {{קַח}}, {{קַחַת}}."],"tables":["natan_pf","natan_impf","laqach_impf","g_natan"],"write":"natan_impf","pool":[{"r":["נתן","לקח"]}]},{"cls":"n1","title":"I-נ 히필 · 호팔 · 니팔","sub":"הִגִּיד · הִצִּיל","principle":["히필은 접두어 뒤에서 늘 {{נ}}이 닫히므로 모든 형태에서 동화가 일어납니다. {{הִגִּיד}}, {{יַגִּיד}}, {{מַגִּיד}}.","바브연속과 명령은 히렉 요드가 체레로 짧아집니다. {{וַיַּגֵּד}}, {{הַגֵּד}}. 호팔은 키부츠와 다게쉬. {{הֻגַּד}}.","니팔 완료도 어근의 {{נ}}이 동화됩니다. {{נִגַּשׁ}}. 접두어 뒤 첫 글자에 다게쉬가 보이면 I-נ부터 의심합니다."],"tables":["n1h_pf","n1h_impf","g_n1h"],"write":"n1h_impf","pool":[{"k":["n1"],"s":["h","H","N"]}]},{"cls":"y1","title":"I-י 칼","sub":"יָשַׁב · יָדַע · הָלַךְ","principle":["미완료에서 {{י}}가 떨어지고 접두어가 체레가 됩니다. {{יֵשֵׁב}}, {{יֵדַע}}. 완료는 규칙입니다.","명령은 두 글자, 부정사는 {{ת}}가 붙은 세골형입니다. {{שֵׁב}}, {{שֶׁבֶת}}, {{דַּע}}, {{דַּעַת}}.","바브연속은 강세가 앞으로 가서 {{וַיֵּשֶׁב}}. {{הלך}}도 이 유형처럼 변합니다. {{יֵלֵךְ}}, {{לֵךְ}}, {{לֶכֶת}}."],"tables":["y1_impf","halak_impf","g_y1"],"write":"y1_impf","pool":[{"r":["ישׁב","ירד","ילד","ידע","הלך"],"s":["q"]}]},{"cls":"y1","title":"I-י 둘째 유형","sub":"יָרַשׁ · יָרֵא · יָכֹל","principle":["몇몇 동사는 {{י}}가 남아 접두어 히렉과 합쳐집니다. {{יִירַשׁ}}, {{יִירָא}}, {{יִיטַב}}.","{{ירא}}(두려워하다)와 {{ראה}}(보다)를 가려냅니다. {{יִירָא}} 대 {{יִרְאֶה}}, {{וַיִּירָא}} 대 {{וַיַּרְא}}.","{{יכל}}의 미완료는 {{יוּכַל}}. {{צ}} 앞의 {{י}}는 {{נ}}처럼 동화되기도 합니다. {{יִצֹּק}}."],"tables":["y1b_impf","g_y1b"],"write":"y1b_impf","pool":[{"r":["ירשׁ","ירא","יטב","יכל"],"s":["q"]}]},{"cls":"y1","title":"I-י 히필 · 니팔 · 호팔","sub":"הוֹשִׁיב · נוֹדַע","principle":["이 동사들의 첫 글자는 본래 {{ו}}였습니다. 접두어 뒤에서 그 {{ו}}가 되살아납니다.","히필은 홀렘 바브. {{הוֹשִׁיב}}, {{יוֹשִׁיב}}, {{מוֹשִׁיב}}. 바브연속은 {{וַיּוֹשֶׁב}}. 호팔은 슈렉. {{הוּרַד}}.","니팔 완료는 {{נוֹדַע}}, 미완료는 {{ו}}가 자음으로 서서 다게쉬를 받습니다. {{יִוָּדַע}}. 본래 I-י인 동사는 체레 요드. {{הֵיטִיב}}."],"tables":["y1h_pf","y1h_impf","g_y1h"],"write":"y1h_impf","pool":[{"k":["y1"],"s":["h","H","N"]}]},{"cls":"n1","title":"I-נ · I-י 복습","sub":"첫 글자가 사라진 동사 가려내기","principle":["접두어 히렉에 다음 글자 다게쉬면 I-נ. {{יִפֹּל}}, {{יִתֵּן}}, {{יַגִּיד}}.","접두어 체레면 I-י 칼. {{יֵשֵׁב}}, {{יֵלֵךְ}}. 접두어 뒤 홀렘 바브면 I-י 히필이나 니팔. {{יוֹסִיף}}, {{נוֹלַד}}.","두 글자 명령과 {{ת}} 붙은 부정사는 두 유형 모두에 나옵니다. {{שֵׁב}} / {{גַּשׁ}}, {{שֶׁבֶת}} / {{גֶּשֶׁת}}."],"tables":["n1_impf","y1_impf"],"write":"natan_impf","pool":[{"k":["n1","y1"]}],"review":true},{"cls":"h3","title":"III-ה 칼 완료","sub":"גָּלָה","principle":["3남단은 카메츠 헤. {{גָּלָה}}. 3여단은 {{ת}}가 끼어듭니다. {{גָּלְתָה}}.","자음 어미 앞에서는 본래의 {{י}}가 살아납니다. {{גָּלִיתָ}}, {{גָּלִיתִי}}, {{גָּלִינוּ}}.","3복은 {{ה}} 없이 바로 슈렉입니다. {{גָּלוּ}}. 어근 글자가 둘만 보입니다."],"tables":["h3_pf"],"write":"h3_pf","pool":[{"k":["h3"],"s":["q"],"g":["PF"]}]},{"cls":"h3","title":"III-ה 칼 미완료와 단축형","sub":"יִגְלֶה · וַיִּגֶל","principle":["어미 없는 형태는 세골 헤로 끝납니다. {{יִגְלֶה}}. 모음 어미 앞에서는 {{ה}}가 떨어집니다. {{תִּגְלִי}}, {{יִגְלוּ}}.","지시형과 바브연속은 끝의 {{ה}}가 떨어진 단축형입니다. {{וַיִּגֶל}}, {{וַיִּבֶן}}, {{וַיֵּשְׁתְּ}}.","첫 글자가 후음이면 {{וַיַּעַל}}, {{וַיַּעַשׂ}}. 어근 글자가 둘뿐인 바브연속을 보면 III-ה를 먼저 떠올립니다."],"tables":["h3_impf","g_h3short"],"write":"h3_impf","pool":[{"k":["h3"],"s":["q"],"g":["IMPF","WAYY"]}]},{"cls":"h3","title":"III-ה 명령 · 부정사 · 분사","sub":"모든 어간에 같은 어미","principle":["어미 한 줄만 외웁니다. 완료 {{־ָה}}, 미완료 {{־ֶה}}, 명령 {{־ֵה}}, 부정사 연계형 {{־וֹת}}, 분사 {{־ֶה}}.","이 어미는 칼, 니팔, 피엘, 히필, 히트파엘에서 똑같습니다. {{גִּלָּה}}, {{יְגַלֶּה}}, {{גַּלּוֹת}}.","수동 분사에서는 {{י}}가 돌아옵니다. {{גָּלוּי}}."],"tables":["h3_imv","h3_ptc","g_h3rest","g_h3stems"],"write":"h3_imv","pool":[{"k":["h3"],"g":["IMV","INF","PTC"]},{"k":["h3"],"s":["N","p","h","t","P","H"]}]},{"cls":"h3","title":"הָיָה · עָשָׂה · רָאָה","sub":"III-ה에 후음이 겹친 고빈도 동사","principle":["{{היה}}: 2복 완료에 하텝 세골({{הֱיִיתֶם}}), 바브연속은 {{וַיְהִי}}, 지시형은 {{יְהִי}}.","{{עשׂה}}: I-후음이 겹쳐 {{יַעֲשֶׂה}}, 바브연속 {{וַיַּעַשׂ}}, 부정사 {{לַעֲשׂוֹת}}.","{{ראה}}: 바브연속 3남단 {{וַיַּרְא}} 는 칼입니다. 3여단은 {{וַתֵּרֶא}}, 니팔은 {{וַיֵּרָא}}."],"tables":["hayah_pf","hayah_impf","asah_impf","g_h3hf"],"write":"hayah_pf","pool":[{"r":["היה","עשׂה","ראה"]}]},{"cls":"h3","title":"III-ה 복습","sub":"어미만 보고 형태 맞히기","principle":["끝이 {{־ָה}} 면 완료 3남단이나 분사 여단, {{־ֶה}} 면 미완료나 분사 남단, {{־ֵה}} 면 명령, {{־וֹת}} 면 부정사나 분사 여복.","{{־ִיתָ}}, {{־ִיתִי}}, {{־ִינוּ}} 처럼 어미 앞에 히렉 요드가 보이면 III-ה 완료입니다.","어근 글자가 둘만 남은 바브연속은 단축형입니다. 끝에 {{ה}}를 붙여 어근을 복원합니다."],"tables":["h3_pf","h3_impf"],"write":"h3_impf","pool":[{"k":["h3"]}],"review":true},{"cls":"w2","title":"II-ו/י 칼 완료 · 분사","sub":"קָם · בָּא · מֵת","principle":["가운데 글자가 사라져 자음 둘만 남습니다. 3인칭은 카메츠, 1·2인칭은 파타흐. {{קָם}}, {{קָמָה}}, {{קַמְתָּ}}.","분사 남단은 완료 3남단과 같은 꼴입니다. {{קָם}}. 여단은 강세로만 갈립니다. 완료는 앞 음절, 분사는 끝 음절.","{{מות}}는 체레({{מֵת}}), {{בוא}}는 알렙 때문에 카메츠가 유지됩니다({{בָּאתָ}})."],"tables":["w2_pf","w2_ptc","bo_pf","g_w2mut"],"write":"w2_pf","pool":[{"k":["w2"],"s":["q"],"g":["PF","PTC"]}]},{"cls":"w2","title":"II-ו/י 칼 미완료 · 명령 · 부정사","sub":"יָקוּם · וַיָּקָם","principle":["접두어가 열린 음절에 서서 카메츠가 됩니다. {{יָקוּם}}, {{יָשִׂים}}, {{יָבוֹא}}.","지시형은 {{יָקֹם}}, 바브연속은 강세가 앞으로 가서 끝 음절이 짧아집니다. {{וַיָּקָם}}(바야콤), {{וַיָּשֶׂם}}.","명령과 부정사 연계형은 어간 그대로입니다. {{קוּם}}, {{שִׂים}}, {{בּוֹא}}."],"tables":["w2_impf","w2_imv","g_w2"],"write":"w2_impf","pool":[{"k":["w2"],"s":["q"],"g":["IMPF","WAYY","IMV","INF"]}]},{"cls":"w2","title":"II-ו 히필 · 호팔 · 니팔","sub":"הֵקִים · נָכוֹן","principle":["히필 완료는 접두어 체레. {{הֵקִים}}. 1·2인칭은 연결 모음 홀렘이 끼고 접두어가 하텝으로 줄어듭니다. {{הֲקִימוֹתָ}}.","히필 미완료는 칼과 접두어가 같고 어간 모음만 다릅니다. {{יָקוּם}} 대 {{יָקִים}}. 바브연속은 {{וַיָּקֶם}}, 분사는 {{מֵקִים}}.","호팔은 슈렉({{הוּקַם}}), 니팔은 {{נָכוֹן}}. 강의형 자리는 폴렐이 대신합니다. {{כּוֹנֵן}}."],"tables":["w2h_pf","w2h_impf","g_w2h"],"write":"w2h_impf","pool":[{"k":["w2"],"s":["h","H","N"]}]},{"cls":"gem","title":"쌍동근","sub":"סָבַב","principle":["같은 두 글자가 하나로 합쳐지고, 어미가 붙으면 다게쉬로 드러납니다. {{סַבּוֹתָ}}, {{יָסֹבּוּ}}.","미완료는 두 가지 꼴이 섞여 나옵니다. II-ו처럼 접두어 카메츠({{יָסֹב}}), 또는 I-נ처럼 첫 어근 다게쉬({{יִסֹּב}}).","상태동사는 {{תַּם}}, {{תַּמּוּ}}. 히필은 {{הֵסֵב}}, {{הֵחֵל}}. 완료 1·2인칭에는 연결 모음 홀렘이 옵니다."],"tables":["gem_pf","gem_impf","g_gem"],"write":"gem_pf","pool":[{"k":["gem"]}]},{"cls":"w2","title":"II-ו/י · 쌍동근 복습","sub":"두 글자 동사 가려내기","principle":["접두어 카메츠에 긴 û, î, ô 가 오면 II-ו/י. {{יָקוּם}}, {{יָשִׂים}}.","접두어 카메츠에 짧은 홀렘이 오고 어미 앞에 다게쉬가 서면 쌍동근. {{יָסֹבּוּ}}.","완료 1·2인칭은 {{קַמְתָּ}} 대 {{סַבּוֹתָ}}. 다게쉬와 연결 모음 홀렘이 쌍동근의 표지입니다."],"tables":["w2_impf","gem_impf"],"write":"w2_pf","pool":[{"k":["w2","gem"]}],"review":true},{"cls":"dbl","title":"이중 약동사","sub":"הִכָּה · נָטָה · יָצָא · נָשָׂא","principle":["새 규칙은 없습니다. 이미 익힌 원리를 두 번 적용합니다.","{{נכה}} 히필은 {{נ}} 동화에 III-ה가 겹칩니다. {{הִכָּה}}, {{יַכֶּה}}, 바브연속은 어근 글자 하나만 남아 {{וַיַּךְ}}. {{נטה}}는 {{וַיֵּט}}.","{{יצא}}는 I-י에 III-א. {{יֵצֵא}}, {{צֵאת}}, {{הוֹצִיא}}. {{נשׂא}}는 I-נ에 III-א. {{יִשָּׂא}}, {{שָׂא}}, {{שְׂאֵת}}."],"tables":["g_dbl"],"write":"g_dbl","pool":[{"k":["dbl"]}]},{"cls":"dbl","title":"종합: 단서로 어근 찾기","sub":"30일 마무리","principle":["파싱은 접두어 모음에서 시작합니다. 히렉에 다게쉬, 체레, 카메츠, 홀렘이 각각 다른 유형을 가리킵니다.","다음은 끝을 봅니다. 세골 헤, 히렉 요드, 숨은 파타흐, 소리 없는 알렙.","마지막으로 남은 어근 글자 수를 셉니다. 둘뿐이면 빠진 자리에 {{נ}}, {{י}}, {{ו}}, {{ה}} 를 차례로 넣어 봅니다."],"tables":["g_diag"],"write":"g_diag","pool":[{"k":["g1","g2","g3","a3","n1","y1","h3","w2","gem","dbl"]}],"review":true}],"tables":{"qal_pf":{"type":"para","kind":"pf","title":"칼 완료 · 강동사","root":"קטל","forms":["קָטַל","קָטְלָה","קָטַלְתָּ","קָטַלְתְּ","קָטַלְתִּי","קָטְלוּ","קְטַלְתֶּם","קְטַלְתֶּן","קָטַלְנוּ"],"k":"strong"},"qal_impf":{"type":"para","kind":"impf","title":"칼 미완료 · 강동사","root":"קטל","forms":["יִקְטֹל","תִּקְטֹל","תִּקְטֹל","תִּקְטְלִי","אֶקְטֹל","יִקְטְלוּ","תִּקְטֹלְנָה","תִּקְטְלוּ","תִּקְטֹלְנָה","נִקְטֹל"],"k":"strong"},"qal_imv":{"type":"para","kind":"imv","title":"칼 명령 · 강동사","root":"קטל","forms":["קְטֹל","קִטְלִי","קִטְלוּ","קְטֹלְנָה"],"k":"strong"},"qal_ptc":{"type":"para","kind":"ptc","title":"칼 능동 분사 · 강동사","root":"קטל","forms":["קֹטֵל","קֹטֶלֶת","קֹטְלִים","קֹטְלוֹת"],"k":"strong"},"niph_pf":{"type":"para","kind":"pf","title":"니팔 완료 · 강동사","root":"קטל","forms":["נִקְטַל","נִקְטְלָה","נִקְטַלְתָּ","נִקְטַלְתְּ","נִקְטַלְתִּי","נִקְטְלוּ","נִקְטַלְתֶּם","נִקְטַלְתֶּן","נִקְטַלְנוּ"],"k":"strong"},"niph_impf":{"type":"para","kind":"impf","title":"니팔 미완료 · 강동사","root":"קטל","forms":["יִקָּטֵל","תִּקָּטֵל","תִּקָּטֵל","תִּקָּטְלִי","אֶקָּטֵל","יִקָּטְלוּ","תִּקָּטַלְנָה","תִּקָּטְלוּ","תִּקָּטַלְנָה","נִקָּטֵל"],"k":"strong"},"piel_pf":{"type":"para","kind":"pf","title":"피엘 완료 · 강동사","root":"קטל","forms":["קִטֵּל","קִטְּלָה","קִטַּלְתָּ","קִטַּלְתְּ","קִטַּלְתִּי","קִטְּלוּ","קִטַּלְתֶּם","קִטַּלְתֶּן","קִטַּלְנוּ"],"k":"strong"},"piel_impf":{"type":"para","kind":"impf","title":"피엘 미완료 · 강동사","root":"קטל","forms":["יְקַטֵּל","תְּקַטֵּל","תְּקַטֵּל","תְּקַטְּלִי","אֲקַטֵּל","יְקַטְּלוּ","תְּקַטֵּלְנָה","תְּקַטְּלוּ","תְּקַטֵּלְנָה","נְקַטֵּל"],"k":"strong"},"hiph_pf":{"type":"para","kind":"pf","title":"히필 완료 · 강동사","root":"קטל","forms":["הִקְטִיל","הִקְטִילָה","הִקְטַלְתָּ","הִקְטַלְתְּ","הִקְטַלְתִּי","הִקְטִילוּ","הִקְטַלְתֶּם","הִקְטַלְתֶּן","הִקְטַלְנוּ"],"k":"strong"},"hiph_impf":{"type":"para","kind":"impf","title":"히필 미완료 · 강동사","root":"קטל","forms":["יַקְטִיל","תַּקְטִיל","תַּקְטִיל","תַּקְטִילִי","אַקְטִיל","יַקְטִילוּ","תַּקְטֵלְנָה","תַּקְטִילוּ","תַּקְטֵלְנָה","נַקְטִיל"],"k":"strong"},"gut1_pf":{"type":"para","kind":"pf","title":"칼 완료 · I-후음 עָמַד","root":"עמד","forms":["עָמַד","עָמְדָה","עָמַדְתָּ","עָמַדְתְּ","עָמַדְתִּי","עָמְדוּ","עֲמַדְתֶּם","עֲמַדְתֶּן","עָמַדְנוּ"],"k":"g1"},"gut1_impf":{"type":"para","kind":"impf","title":"칼 미완료 · I-후음 עָמַד","root":"עמד","forms":["יַעֲמֹד","תַּעֲמֹד","תַּעֲמֹד","תַּעַמְדִי","אֶעֱמֹד","יַעַמְדוּ","תַּעֲמֹדְנָה","תַּעַמְדוּ","תַּעֲמֹדְנָה","נַעֲמֹד"],"k":"g1"},"alef1_impf":{"type":"para","kind":"impf","title":"칼 미완료 · I-א אָמַר","root":"אמר","forms":["יֹאמַר","תֹּאמַר","תֹּאמַר","תֹּאמְרִי","אֹמַר","יֹאמְרוּ","תֹּאמַרְנָה","תֹּאמְרוּ","תֹּאמַרְנָה","נֹאמַר"],"k":"g1"},"gut2_pf":{"type":"para","kind":"pf","title":"칼 완료 · II-후음 בָּחַר","root":"בחר","forms":["בָּחַר","בָּחֲרָה","בָּחַרְתָּ","בָּחַרְתְּ","בָּחַרְתִּי","בָּחֲרוּ","בְּחַרְתֶּם","בְּחַרְתֶּן","בָּחַרְנוּ"],"k":"g2"},"gut2_impf":{"type":"para","kind":"impf","title":"칼 미완료 · II-후음 בָּחַר","root":"בחר","forms":["יִבְחַר","תִּבְחַר","תִּבְחַר","תִּבְחֲרִי","אֶבְחַר","יִבְחֲרוּ","תִּבְחַרְנָה","תִּבְחֲרוּ","תִּבְחַרְנָה","נִבְחַר"],"k":"g2"},"gut3_pf":{"type":"para","kind":"pf","title":"칼 완료 · III-후음 שָׁלַח","root":"שׁלח","forms":["שָׁלַח","שָׁלְחָה","שָׁלַחְתָּ","שָׁלַחַתְּ","שָׁלַחְתִּי","שָׁלְחוּ","שְׁלַחְתֶּם","שְׁלַחְתֶּן","שָׁלַחְנוּ"],"k":"g3"},"gut3_impf":{"type":"para","kind":"impf","title":"칼 미완료 · III-후음 שָׁלַח","root":"שׁלח","forms":["יִשְׁלַח","תִּשְׁלַח","תִּשְׁלַח","תִּשְׁלְחִי","אֶשְׁלַח","יִשְׁלְחוּ","תִּשְׁלַחְנָה","תִּשְׁלְחוּ","תִּשְׁלַחְנָה","נִשְׁלַח"],"k":"g3"},"alef3_pf":{"type":"para","kind":"pf","title":"칼 완료 · III-א מָצָא","root":"מצא","forms":["מָצָא","מָצְאָה","מָצָאתָ","מָצָאת","מָצָאתִי","מָצְאוּ","מְצָאתֶם","מְצָאתֶן","מָצָאנוּ"],"k":"a3"},"alef3_impf":{"type":"para","kind":"impf","title":"칼 미완료 · III-א מָצָא","root":"מצא","forms":["יִמְצָא","תִּמְצָא","תִּמְצָא","תִּמְצְאִי","אֶמְצָא","יִמְצְאוּ","תִּמְצֶאנָה","תִּמְצְאוּ","תִּמְצֶאנָה","נִמְצָא"],"k":"a3"},"n1_impf":{"type":"para","kind":"impf","title":"칼 미완료 · I-נ נָפַל","root":"נפל","forms":["יִפֹּל","תִּפֹּל","תִּפֹּל","תִּפְּלִי","אֶפֹּל","יִפְּלוּ","תִּפֹּלְנָה","תִּפְּלוּ","תִּפֹּלְנָה","נִפֹּל"],"k":"n1"},"natan_pf":{"type":"para","kind":"pf","title":"칼 완료 · נָתַן","root":"נתן","forms":["נָתַן","נָתְנָה","נָתַתָּ","נָתַתְּ","נָתַתִּי","נָתְנוּ","נְתַתֶּם","נְתַתֶּן","נָתַנּוּ"],"k":"n1"},"natan_impf":{"type":"para","kind":"impf","title":"칼 미완료 · נָתַן","root":"נתן","forms":["יִתֵּן","תִּתֵּן","תִּתֵּן","תִּתְּנִי","אֶתֵּן","יִתְּנוּ","תִּתֵּנָּה","תִּתְּנוּ","תִּתֵּנָּה","נִתֵּן"],"k":"n1"},"laqach_impf":{"type":"para","kind":"impf","title":"칼 미완료 · לָקַח","root":"לקח","forms":["יִקַּח","תִּקַּח","תִּקַּח","תִּקְחִי","אֶקַּח","יִקְחוּ","תִּקַּחְנָה","תִּקְחוּ","תִּקַּחְנָה","נִקַּח"],"k":"n1"},"n1h_pf":{"type":"para","kind":"pf","title":"히필 완료 · I-נ הִגִּיד","root":"נגד","forms":["הִגִּיד","הִגִּידָה","הִגַּדְתָּ","הִגַּדְתְּ","הִגַּדְתִּי","הִגִּידוּ","הִגַּדְתֶּם","הִגַּדְתֶּן","הִגַּדְנוּ"],"k":"n1"},"n1h_impf":{"type":"para","kind":"impf","title":"히필 미완료 · I-נ הִגִּיד","root":"נגד","forms":["יַגִּיד","תַּגִּיד","תַּגִּיד","תַּגִּידִי","אַגִּיד","יַגִּידוּ","תַּגֵּדְנָה","תַּגִּידוּ","תַּגֵּדְנָה","נַגִּיד"],"k":"n1"},"y1_impf":{"type":"para","kind":"impf","title":"칼 미완료 · I-י יָשַׁב","root":"ישׁב","forms":["יֵשֵׁב","תֵּשֵׁב","תֵּשֵׁב","תֵּשְׁבִי","אֵשֵׁב","יֵשְׁבוּ","תֵּשַׁבְנָה","תֵּשְׁבוּ","תֵּשַׁבְנָה","נֵשֵׁב"],"k":"y1"},"halak_impf":{"type":"para","kind":"impf","title":"칼 미완료 · הָלַךְ","root":"הלך","forms":["יֵלֵךְ","תֵּלֵךְ","תֵּלֵךְ","תֵּלְכִי","אֵלֵךְ","יֵלְכוּ","תֵּלַכְנָה","תֵּלְכוּ","תֵּלַכְנָה","נֵלֵךְ"],"k":"y1"},"y1b_impf":{"type":"para","kind":"impf","title":"칼 미완료 · I-י יָרַשׁ","root":"ירשׁ","forms":["יִירַשׁ","תִּירַשׁ","תִּירַשׁ","תִּירְשִׁי","אִירַשׁ","יִירְשׁוּ","תִּירַשְׁנָה","תִּירְשׁוּ","תִּירַשְׁנָה","נִירַשׁ"],"k":"y1"},"y1h_pf":{"type":"para","kind":"pf","title":"히필 완료 · I-י הוֹשִׁיב","root":"ישׁב","forms":["הוֹשִׁיב","הוֹשִׁיבָה","הוֹשַׁבְתָּ","הוֹשַׁבְתְּ","הוֹשַׁבְתִּי","הוֹשִׁיבוּ","הוֹשַׁבְתֶּם","הוֹשַׁבְתֶּן","הוֹשַׁבְנוּ"],"k":"y1"},"y1h_impf":{"type":"para","kind":"impf","title":"히필 미완료 · I-י הוֹשִׁיב","root":"ישׁב","forms":["יוֹשִׁיב","תּוֹשִׁיב","תּוֹשִׁיב","תּוֹשִׁיבִי","אוֹשִׁיב","יוֹשִׁיבוּ","תּוֹשֵׁבְנָה","תּוֹשִׁיבוּ","תּוֹשֵׁבְנָה","נוֹשִׁיב"],"k":"y1"},"h3_pf":{"type":"para","kind":"pf","title":"칼 완료 · III-ה גָּלָה","root":"גלה","forms":["גָּלָה","גָּלְתָה","גָּלִיתָ","גָּלִית","גָּלִיתִי","גָּלוּ","גְּלִיתֶם","גְּלִיתֶן","גָּלִינוּ"],"k":"h3"},"h3_impf":{"type":"para","kind":"impf","title":"칼 미완료 · III-ה גָּלָה","root":"גלה","forms":["יִגְלֶה","תִּגְלֶה","תִּגְלֶה","תִּגְלִי","אֶגְלֶה","יִגְלוּ","תִּגְלֶינָה","תִּגְלוּ","תִּגְלֶינָה","נִגְלֶה"],"k":"h3"},"h3_imv":{"type":"para","kind":"imv","title":"칼 명령 · III-ה גָּלָה","root":"גלה","forms":["גְּלֵה","גְּלִי","גְּלוּ","גְּלֶינָה"],"k":"h3"},"h3_ptc":{"type":"para","kind":"ptc","title":"칼 능동 분사 · III-ה גָּלָה","root":"גלה","forms":["גֹּלֶה","גֹּלָה","גֹּלִים","גֹּלוֹת"],"k":"h3"},"hayah_pf":{"type":"para","kind":"pf","title":"칼 완료 · הָיָה","root":"היה","forms":["הָיָה","הָיְתָה","הָיִיתָ","הָיִית","הָיִיתִי","הָיוּ","הֱיִיתֶם","הֱיִיתֶן","הָיִינוּ"],"k":"h3"},"hayah_impf":{"type":"para","kind":"impf","title":"칼 미완료 · הָיָה","root":"היה","forms":["יִהְיֶה","תִּהְיֶה","תִּהְיֶה","תִּהְיִי","אֶהְיֶה","יִהְיוּ","תִּהְיֶינָה","תִּהְיוּ","תִּהְיֶינָה","נִהְיֶה"],"k":"h3"},"asah_pf":{"type":"para","kind":"pf","title":"칼 완료 · עָשָׂה","root":"עשׂה","forms":["עָשָׂה","עָשְׂתָה","עָשִׂיתָ","עָשִׂית","עָשִׂיתִי","עָשׂוּ","עֲשִׂיתֶם","עֲשִׂיתֶן","עָשִׂינוּ"],"k":"h3"},"asah_impf":{"type":"para","kind":"impf","title":"칼 미완료 · עָשָׂה","root":"עשׂה","forms":["יַעֲשֶׂה","תַּעֲשֶׂה","תַּעֲשֶׂה","תַּעֲשִׂי","אֶעֱשֶׂה","יַעֲשׂוּ","תַּעֲשֶׂינָה","תַּעֲשׂוּ","תַּעֲשֶׂינָה","נַעֲשֶׂה"],"k":"h3"},"w2_pf":{"type":"para","kind":"pf","title":"칼 완료 · II-ו קוּם","root":"קום","forms":["קָם","קָמָה","קַמְתָּ","קַמְתְּ","קַמְתִּי","קָמוּ","קַמְתֶּם","קַמְתֶּן","קַמְנוּ"],"k":"w2"},"w2_ptc":{"type":"para","kind":"ptc","title":"칼 능동 분사 · II-ו קוּם","root":"קום","forms":["קָם","קָמָה","קָמִים","קָמוֹת"],"k":"w2"},"bo_pf":{"type":"para","kind":"pf","title":"칼 완료 · בּוֹא","root":"בוא","forms":["בָּא","בָּאָה","בָּאתָ","בָּאת","בָּאתִי","בָּאוּ","בָּאתֶם","בָּאתֶן","בָּאנוּ"],"k":"w2"},"w2_impf":{"type":"para","kind":"impf","title":"칼 미완료 · II-ו קוּם","root":"קום","forms":["יָקוּם","תָּקוּם","תָּקוּם","תָּקוּמִי","אָקוּם","יָקוּמוּ","תְּקוּמֶינָה","תָּקוּמוּ","תְּקוּמֶינָה","נָקוּם"],"k":"w2"},"w2_imv":{"type":"para","kind":"imv","title":"칼 명령 · II-ו קוּם","root":"קום","forms":["קוּם","קוּמִי","קוּמוּ","קֹמְנָה"],"k":"w2"},"w2h_pf":{"type":"para","kind":"pf","title":"히필 완료 · II-ו הֵקִים","root":"קום","forms":["הֵקִים","הֵקִימָה","הֲקִימוֹתָ","הֲקִימוֹת","הֲקִימוֹתִי","הֵקִימוּ","הֲקִימוֹתֶם","הֲקִימוֹתֶן","הֲקִימוֹנוּ"],"k":"w2"},"w2h_impf":{"type":"para","kind":"impf","title":"히필 미완료 · II-ו הֵקִים","root":"קום","forms":["יָקִים","תָּקִים","תָּקִים","תָּקִימִי","אָקִים","יָקִימוּ","תָּקֵמְנָה","תָּקִימוּ","תָּקֵמְנָה","נָקִים"],"k":"w2"},"gem_pf":{"type":"para","kind":"pf","title":"칼 완료 · 쌍동근 סָבַב","root":"סבב","forms":["סָבַב","סָבְבָה","סַבּוֹתָ","סַבּוֹת","סַבּוֹתִי","סָבְבוּ","סַבּוֹתֶם","סַבּוֹתֶן","סַבּוֹנוּ"],"k":"gem"},"gem_impf":{"type":"para","kind":"impf","title":"칼 미완료 · 쌍동근 סָבַב","root":"סבב","forms":["יָסֹב","תָּסֹב","תָּסֹב","תָּסֹבִּי","אָסֹב","יָסֹבּוּ","תְּסֻבֶּינָה","תָּסֹבּוּ","תְּסֻבֶּינָה","נָסֹב"],"k":"gem"},"g_qal_rest":{"type":"grid","title":"칼 부정사 · 수동 분사","head":["형태","꼴"],"rows":[["부정사 연계형","קְטֹל"],["부정사 절대형","קָטוֹל"],["수동 분사 남단","קָטוּל"],["수동 분사 여단","קְטוּלָה"],["능동 분사 여단 (다른 꼴)","קֹטְלָה"]],"k":"strong"},"g_noun":{"type":"grid","title":"명사 · 형용사 어미","head":["","단수","복수"],"rows":[["명사 남성","סוּס","סוּסִים"],["명사 여성","סוּסָה","סוּסוֹת"],["연계형 남성","סוּס","סוּסֵי"],["연계형 여성","סוּסַת","סוּסוֹת"],["형용사 남성","טוֹב","טוֹבִים"],["형용사 여성","טוֹבָה","טוֹבוֹת"],["모음 축약","דָּבָר","דְּבָרִים"],["쌍수","יָד","יָדַיִם"]],"k":"strong"},"g_stems":{"type":"grid","title":"일곱 어간 식별 표지 (3남단 기준)","head":["어간","완료","미완료","명령","부정사","분사"],"rows":[["칼","קָטַל","יִקְטֹל","קְטֹל","קְטֹל","קֹטֵל"],["니팔","נִקְטַל","יִקָּטֵל","הִקָּטֵל","הִקָּטֵל","נִקְטָל"],["피엘","קִטֵּל","יְקַטֵּל","קַטֵּל","קַטֵּל","מְקַטֵּל"],["푸알","קֻטַּל","יְקֻטַּל","—","—","מְקֻטָּל"],["히트파엘","הִתְקַטֵּל","יִתְקַטֵּל","הִתְקַטֵּל","הִתְקַטֵּל","מִתְקַטֵּל"],["히필","הִקְטִיל","יַקְטִיל","הַקְטֵל","הַקְטִיל","מַקְטִיל"],["호팔","הָקְטַל","יָקְטַל","—","—","מָקְטָל"]],"k":"strong"},"g_gut1":{"type":"grid","title":"I-후음 핵심 형태","head":["형태","꼴"],"rows":[["칼 명령 2남단","עֲמֹד"],["칼 명령 2남복","עִמְדוּ"],["칼 부정사 (ל 붙음)","לַעֲמֹד"],["상태동사 미완료","יֶחֱזַק"],["니팔 완료","נֶעֱזַב"],["니팔 미완료 (אסף, 접두어 체레)","יֵאָסֵף"],["히필 완료","הֶעֱמִיד"],["히필 미완료","יַעֲמִיד"],["호팔 미완료","יָעֳמַד"]],"k":"g1"},"g_alef1":{"type":"grid","title":"I-א 핵심 형태","head":["형태","꼴"],"rows":[["바브연속 3남단","וַיֹּאמֶר"],["바브연속 3남복","וַיֹּאמְרוּ"],["부정사 (ל 붙음)","לֵאמֹר"],["명령 2남단","אֱמֹר"],["אָכַל 미완료","יֹאכַל"],["אָכַל 바브연속","וַיֹּאכַל"],["אָכַל 부정사","לֶאֱכֹל"],["니팔 미완료","יֵאָמֵר"],["니팔 미완료","יֵאָכֵל"]],"k":"g1"},"g_gut2":{"type":"grid","title":"II-후음 핵심 형태","head":["형태","꼴"],"rows":[["칼 명령 2남단","בְּחַר"],["칼 명령 2남복","בַּחֲרוּ"],["피엘 완료 (보상 장음)","בֵּרֵךְ"],["피엘 미완료","יְבָרֵךְ"],["피엘 분사","מְבָרֵךְ"],["푸알 분사","מְבֹרָךְ"],["피엘 완료 (가상 중복)","נִחַם"],["피엘 미완료","יְנַחֵם"],["피엘 완료","מִהַר"]],"k":"g2"},"g_gut3":{"type":"grid","title":"III-후음 핵심 형태","head":["형태","꼴"],"rows":[["칼 명령 2남단","שְׁלַח"],["칼 분사 남단","שֹׁלֵחַ"],["칼 분사 여단 (שׁמע)","שֹׁמַעַת"],["칼 수동 분사","שָׁלוּחַ"],["칼 부정사 연계형","שְׁלֹחַ"],["칼 부정사 절대형","שָׁלוֹחַ"],["피엘 완료","שִׁלַּח"],["피엘 미완료","יְשַׁלַּח"],["히필 완료","הִשְׁמִיעַ"],["히필 미완료","יַשְׁמִיעַ"],["니팔 미완료","יִשָּׁמַע"]],"k":"g3"},"g_alef3":{"type":"grid","title":"III-א 핵심 형태","head":["형태","꼴"],"rows":[["칼 명령 2남단","מְצָא"],["칼 부정사 연계형","מְצֹא"],["칼 분사 남단","מֹצֵא"],["칼 분사 여단","מֹצֵאת"],["니팔 완료 3남단","נִמְצָא"],["니팔 완료 1단","נִמְצֵאתִי"],["니팔 미완료","יִמָּצֵא"],["피엘 완료 1단","מִלֵּאתִי"],["히필 완료 2남단 (יצא)","הוֹצֵאתָ"],["상태동사 완료 1단","שָׂנֵאתִי"],["상태동사 완료 3남단","מָלֵא"]],"k":"a3"},"g_n1":{"type":"grid","title":"I-נ 명령 · 부정사","head":["동사","미완료","명령","부정사"],"rows":[["נפל (o형)","יִפֹּל","נְפֹל","נְפֹל"],["נגשׁ (a형)","יִגַּשׁ","גַּשׁ","גֶּשֶׁת"],["נסע (a형)","יִסַּע","סַע","נְסֹעַ"],["נגע (a형)","יִגַּע","גַּע","גַּעַת"],["נשׂא","יִשָּׂא","שָׂא","שְׂאֵת"],["נחל (후음: 동화 없음)","יִנְחַל","נְחַל","נְחֹל"]],"k":"n1"},"g_natan":{"type":"grid","title":"נָתַן · לָקַח 명령 · 부정사","head":["형태","נתן","לקח"],"rows":[["명령 2남단","תֵּן","קַח"],["명령 2여단","תְּנִי","קְחִי"],["명령 2남복","תְּנוּ","קְחוּ"],["부정사 연계형","תֵּת","קַחַת"],["ל + 부정사","לָתֵת","לָקַחַת"],["바브연속 3남단","וַיִּתֵּן","וַיִּקַּח"],["니팔 완료","נִתַּן","נִלְקַח"],["수동 미완료","יֻתַּן","יֻקַּח"]],"k":"n1"},"g_n1h":{"type":"grid","title":"I-נ 히필 · 호팔 · 니팔","head":["형태","꼴"],"rows":[["히필 바브연속 3남단","וַיַּגֵּד"],["히필 명령 2남단","הַגֵּד"],["히필 부정사","הַגִּיד"],["히필 분사","מַגִּיד"],["호팔 완료","הֻגַּד"],["호팔 미완료","יֻגַּד"],["니팔 완료 (נגשׁ)","נִגַּשׁ"],["니팔 미완료","יִנָּצֵל"],["니팔 분사","נִצָּב"],["הִצִּיל 히필 완료","הִצִּיל"],["הִצִּיל 히필 분사","מַצִּיל"]],"k":"n1"},"g_y1":{"type":"grid","title":"I-י 명령 · 부정사 · 바브연속","head":["동사","미완료","바브연속","명령","부정사"],"rows":[["ישׁב","יֵשֵׁב","וַיֵּשֶׁב","שֵׁב","שֶׁבֶת"],["ירד","יֵרֵד","וַיֵּרֶד","רֵד","רֶדֶת"],["ילד (3여단)","תֵּלֵד","וַתֵּלֶד","—","לֶדֶת"],["ידע","יֵדַע","וַיֵּדַע","דַּע","דַּעַת"],["יצא","יֵצֵא","וַיֵּצֵא","צֵא","צֵאת"],["הלך","יֵלֵךְ","וַיֵּלֶךְ","לֵךְ","לֶכֶת"]],"k":"y1"},"g_y1b":{"type":"grid","title":"I-י 둘째 유형과 특수 동사","head":["형태","꼴"],"rows":[["ירא 미완료","יִירָא"],["ירא 바브연속","וַיִּירָא"],["ירא 명령 2남복","יְראוּ"],["ראה 미완료 (비교)","יִרְאֶה"],["ראה 바브연속 (비교)","וַיַּרְא"],["יטב 미완료","יִיטַב"],["ירשׁ 명령","רֵשׁ"],["ירשׁ 부정사","רֶשֶׁת"],["יכל 미완료","יוּכַל"],["יצק 미완료 (נ처럼 동화)","יִצֹּק"]],"k":"y1"},"g_y1h":{"type":"grid","title":"I-י 히필 · 니팔 · 호팔","head":["형태","꼴"],"rows":[["히필 바브연속 3남단","וַיּוֹשֶׁב"],["히필 명령 2남단","הוֹשֵׁב"],["히필 분사","מוֹשִׁיב"],["히필 (ילד)","הוֹלִיד"],["히필 (ישׁע)","הוֹשִׁיעַ"],["히필 (יצא)","הוֹצִיא"],["니팔 완료 (ידע)","נוֹדַע"],["니팔 미완료 (ידע)","יִוָּדַע"],["니팔 완료 (ילד)","נוֹלַד"],["니팔 미완료 (ילד)","יִוָּלֵד"],["호팔 완료","הוּרַד"],["본래 I-י 히필 완료","הֵיטִיב"],["본래 I-י 히필 미완료","יֵיטִיב"]],"k":"y1"},"g_h3short":{"type":"grid","title":"III-ה 단축형 (지시형 · 바브연속)","head":["긴 꼴","단축형","어근"],"rows":[["יִגְלֶה","וַיִּגֶל","גלה"],["יִבְנֶה","וַיִּבֶן","בנה"],["יִשְׁתֶּה","וַיֵּשְׁתְּ","שׁתה"],["יִבְכֶּה","וַיֵּבְךְּ","בכה"],["יַעֲלֶה","וַיַּעַל","עלה"],["יַעֲשֶׂה","וַיַּעַשׂ","עשׂה"],["יִרְאֶה","וַיַּרְא","ראה"],["יִהְיֶה","וַיְהִי","היה"],["יִחְיֶה","וַיְחִי","חיה"],["יְצַוֶּה","וַיְצַו","צוה"],["יְכַלֶּה","וַיְכַל","כלה"]],"k":"h3"},"g_h3stems":{"type":"grid","title":"III-ה 어미는 모든 어간에서 같다","head":["어간","완료","미완료","명령","부정사","분사"],"rows":[["칼","גָּלָה","יִגְלֶה","גְּלֵה","גְּלוֹת","גֹּלֶה"],["니팔","נִגְלָה","יִגָּלֶה","הִגָּלֵה","הִגָּלוֹת","נִגְלֶה"],["피엘","גִּלָּה","יְגַלֶּה","גַּלֵּה","גַּלּוֹת","מְגַלֶּה"],["히필","הִגְלָה","יַגְלֶה","הַגְלֵה","הַגְלוֹת","מַגְלֶה"],["히트파엘","הִתְגַּלָּה","יִתְגַּלֶּה","הִתְגַּלֵּה","הִתְגַּלּוֹת","מִתְגַּלֶּה"]],"k":"h3"},"g_h3rest":{"type":"grid","title":"III-ה 부정사 · 수동 분사","head":["형태","꼴"],"rows":[["부정사 연계형","גְּלוֹת"],["ל + 부정사","לִגְלוֹת"],["부정사 절대형","גָּלֹה"],["수동 분사","גָּלוּי"],["완료 3여단 (다시 확인)","גָּלְתָה"]],"k":"h3"},"g_h3hf":{"type":"grid","title":"הָיָה · עָשָׂה · רָאָה 핵심 형태","head":["형태","היה","עשׂה","ראה"],"rows":[["바브연속 3남단","וַיְהִי","וַיַּעַשׂ","וַיַּרְא"],["바브연속 3여단","וַתְּהִי","וַתַּעַשׂ","וַתֵּרֶא"],["지시형 3남단","יְהִי","יַעַשׂ","יֵרֶא"],["명령 2남단","הֱיֵה","עֲשֵׂה","רְאֵה"],["부정사 연계형","הֱיוֹת","עֲשׂוֹת","רְאוֹת"],["니팔 완료","נִהְיָה","נַעֲשָׂה","נִרְאָה"],["니팔 미완료","—","יֵעָשֶׂה","יֵרָאֶה"],["니팔 바브연속","—","—","וַיֵּרָא"]],"k":"h3"},"g_w2":{"type":"grid","title":"II-ו/י 세 동사 비교","head":["형태","קום","שׂים","בוא"],"rows":[["완료 3남단","קָם","שָׂם","בָּא"],["미완료 3남단","יָקוּם","יָשִׂים","יָבוֹא"],["지시형","יָקֹם","יָשֵׂם","יָבֹא"],["바브연속 3남단","וַיָּקָם","וַיָּשֶׂם","וַיָּבֹא"],["명령 2남단","קוּם","שִׂים","בּוֹא"],["부정사 연계형","קוּם","שׂוּם","בּוֹא"],["부정사 절대형","קוֹם","שׂוֹם","בּוֹא"]],"k":"w2"},"g_w2mut":{"type":"grid","title":"מוּת (상태동사형)","head":["형태","꼴"],"rows":[["완료 3남단","מֵת"],["완료 3여단","מֵתָה"],["완료 1단","מַתִּי"],["완료 3복","מֵתוּ"],["미완료 3남단","יָמוּת"],["바브연속 3남단","וַיָּמָת"],["분사 남단","מֵת"],["히필 완료","הֵמִית"],["호팔 미완료","יוּמַת"]],"k":"w2"},"g_w2h":{"type":"grid","title":"II-ו 히필 · 호팔 · 니팔 · 폴렐","head":["형태","꼴"],"rows":[["히필 바브연속 3남단","וַיָּקֶם"],["히필 지시형","יָקֵם"],["히필 명령 2남단","הָקֵם"],["히필 부정사","הָקִים"],["히필 분사","מֵקִים"],["히필 (שׁוב)","הֵשִׁיב"],["히필 (בוא)","הֵבִיא"],["히필 바브연속 (בוא)","וַיָּבֵא"],["호팔 완료","הוּקַם"],["니팔 완료","נָכוֹן"],["니팔 미완료","יִכּוֹן"],["폴렐 완료","כּוֹנֵן"],["폴렐 미완료","יְכוֹנֵן"]],"k":"w2"},"g_gem":{"type":"grid","title":"쌍동근 핵심 형태","head":["형태","꼴"],"rows":[["칼 미완료 (아람어식)","יִסֹּב"],["칼 바브연속 3남단","וַיָּסָב"],["칼 명령 2남단","סֹב"],["칼 명령 2남복","סֹבּוּ"],["상태동사 완료 3남단","תַּם"],["상태동사 완료 3복","תַּמּוּ"],["상태동사 미완료 (רעע)","יֵרַע"],["히필 완료","הֵסֵב"],["히필 미완료","יָסֵב"],["히필 바브연속","וַיַּסֵּב"],["히필 완료 (חלל)","הֵחֵל"],["니팔 완료","נָסַב"],["니팔 미완료","יִסַּב"]],"k":"gem"},"g_dbl":{"type":"grid","title":"이중 약동사 핵심 형태","head":["동사","완료","미완료","바브연속","명령","부정사"],"rows":[["נכה 히필","הִכָּה","יַכֶּה","וַיַּךְ","הַכֵּה","הַכּוֹת"],["נטה 칼","נָטָה","יִטֶּה","וַיֵּט","נְטֵה","נְטוֹת"],["ידה 히필","הוֹדָה","יוֹדֶה","—","הוֹדוּ","הוֹדוֹת"],["ירה 히필","הוֹרָה","יוֹרֶה","—","—","הוֹרֹת"],["יצא 칼","יָצָא","יֵצֵא","וַיֵּצֵא","צֵא","צֵאת"],["יצא 히필","הוֹצִיא","יוֹצִיא","וַיּוֹצֵא","הוֹצֵא","הוֹצִיא"],["נשׂא 칼","נָשָׂא","יִשָּׂא","וַיִּשָּׂא","שָׂא","שְׂאֵת"],["בוא 히필","הֵבִיא","יָבִיא","וַיָּבֵא","הָבֵא","הָבִיא"]],"k":"dbl"},"g_diag":{"type":"grid","title":"접두어·어미 단서로 어근 찾기","head":["단서","예","먼저 의심할 유형"],"rows":[["접두어 히렉 + 다음 글자 다게쉬","יִפֹּל","I-נ 칼 (또는 강동사 니팔)"],["접두어 체레","יֵשֵׁב","I-י 칼"],["접두어 히렉 + 요드","יִירַשׁ","I-י 칼 둘째 유형"],["접두어 뒤 홀렘 바브","יוֹסִיף","I-י 히필"],["접두어 홀렘 + 알렙","יֹאמַר","I-א 칼"],["접두어 파타흐 + 하텝","יַעֲמֹד","I-후음 칼 (또는 히필)"],["접두어 카메츠 + 긴 모음","יָקוּם","II-ו/י 칼"],["접두어 카메츠 + 히렉 요드","יָקִים","II-ו/י 히필"],["접두어 카메츠 + 홀렘, 어미 앞 다게쉬","יָסֹבּוּ","쌍동근 칼"],["끝이 세골 헤","יִגְלֶה","III-ה 미완료"],["어근 글자가 둘뿐인 바브연속","וַיִּבֶן","III-ה 단축형"],["어근 글자가 둘뿐인 완료","קָם","II-ו/י 완료"],["두 글자 명령 + ת 붙은 부정사","שֵׁב / שֶׁבֶת","I-י 또는 I-נ"]],"k":"dbl"}},"verbs":{"שׁמר":{"g":"지키다","k":"strong","d":["שׁום","שׁמם","שׁמה"]},"כתב":{"g":"쓰다","k":"strong","d":["כות","כתת","כתה"]},"זכר":{"g":"기억하다","k":"strong","d":["זכה","נזר","זרר"]},"פקד":{"g":"돌아보다","k":"strong","d":["פקה","נפק","פוק"]},"דבר":{"g":"말하다","k":"strong","d":["דבה","דבב","דור"]},"בקשׁ":{"g":"찾다","k":"strong","d":["בקק","בקה","נבק"]},"שׁלך":{"g":"던지다","k":"strong","d":["הלך","שׁלה","שׁכל"]},"קדשׁ":{"g":"거룩하다","k":"strong","d":["קדד","קדה","נקד"]},"מלך":{"g":"다스리다","k":"strong","d":["הלך","מול","מלל"]},"עמד":{"g":"서다","k":"g1","d":["עמם","מוד","מדד"]},"עבד":{"g":"섬기다","k":"g1","d":["אבד","עבר","בדד"]},"עזב":{"g":"버리다","k":"g1","d":["עזז","זוב","עזר"]},"חזק":{"g":"강하다","k":"g1","d":["חזה","זקק","חקק"]},"אמר":{"g":"말하다","k":"g1","d":["מרר","מור","מרה"]},"אכל":{"g":"먹다","k":"g1","d":["כלה","יכל","כול"]},"אהב":{"g":"사랑하다","k":"g1","d":["יהב","אבה","הבב"]},"אסף":{"g":"모으다","k":"g1","d":["יסף","סוף","ספה"]},"בחר":{"g":"택하다","k":"g2","d":["בחן","ברר","חרה"]},"שׁאל":{"g":"묻다","k":"g2","d":["שׁלל","שׁלה","נשׁא"]},"ברך":{"g":"축복하다","k":"g2","d":["ברר","ברה","רכך"]},"צעק":{"g":"부르짖다","k":"g2","d":["צוק","יצק","עקק"]},"גאל":{"g":"구속하다","k":"g2","d":["גלל","גלה","גיל"]},"נחם":{"g":"위로하다","k":"g2","d":["נוח","חמם","נחה"]},"שׁלח":{"g":"보내다","k":"g3","d":["שׁלה","שׁחה","שׁלל"]},"שׁמע":{"g":"듣다","k":"g3","d":["שׁמם","שׁעה","שׁום"]},"בטח":{"g":"신뢰하다","k":"g3","d":["בטה","טוח","נבט"]},"שׂמח":{"g":"기뻐하다","k":"g3","d":["שׂים","שׂמה","משׁח"]},"שׁבע":{"g":"맹세하다","k":"g3","d":["שׁוב","ישׁב","שׁבה"]},"מצא":{"g":"찾다","k":"a3","d":["יצא","מצה","מצץ"]},"קרא":{"g":"부르다","k":"a3","d":["קרה","קור","קרר"]},"ברא":{"g":"창조하다","k":"a3","d":["ברה","ברר","בוא"]},"מלא":{"g":"가득하다","k":"a3","d":["מלל","מול","מלה"]},"שׂנא":{"g":"미워하다","k":"a3","d":["נשׂא","שׁנה","שׂים"]},"חטא":{"g":"죄짓다","k":"a3","d":["חטה","נחט","חתת"]},"נפל":{"g":"떨어지다","k":"n1","d":["פלל","פלה","פול"]},"נתן":{"g":"주다","k":"n1","d":["תנה","תנן","יתן"]},"לקח":{"g":"취하다","k":"n1","d":["נקח","קחה","יקח"]},"נגד":{"g":"알리다","k":"n1","d":["גדד","גוד","יגד"]},"נצל":{"g":"건지다","k":"n1","d":["צלל","יצל","צלה"]},"נגשׁ":{"g":"가까이 가다","k":"n1","d":["גשׁשׁ","גושׁ","יגשׁ"]},"נגע":{"g":"닿다","k":"n1","d":["יגע","גוע","געה"]},"נסע":{"g":"떠나다","k":"n1","d":["יסע","סעה","סוע"]},"נבט":{"g":"바라보다","k":"n1","d":["בוט","בטה","יבט"]},"ישׁב":{"g":"앉다, 거하다","k":"y1","d":["שׁוב","שׁבה","נשׁב"]},"ירד":{"g":"내려가다","k":"y1","d":["רדה","רדד","רוד"]},"ילד":{"g":"낳다","k":"y1","d":["לוד","נלד","לדד"]},"ידע":{"g":"알다","k":"y1","d":["דעה","נדע","דוע"]},"הלך":{"g":"가다","k":"y1","d":["לכה","נלך","לוך"]},"ירשׁ":{"g":"차지하다","k":"y1","d":["רושׁ","רשׁשׁ","נרשׁ"]},"יטב":{"g":"좋다","k":"y1","d":["טבה","נטב","טבב"]},"יסף":{"g":"더하다","k":"y1","d":["אסף","סוף","ספה"]},"ישׁע":{"g":"구원하다","k":"y1","d":["שׁוע","שׁעה","נשׁע"]},"יתר":{"g":"남다","k":"y1","d":["תור","נתר","תרר"]},"יכל":{"g":"할 수 있다","k":"y1","d":["כלה","כול","אכל"]},"גלה":{"g":"드러내다","k":"h3","d":["גלל","גיל","גול"]},"בנה":{"g":"짓다","k":"h3","d":["בין","בנן","נבן"]},"היה":{"g":"이다, 되다","k":"h3","d":["חיה","הום","נהה"]},"עשׂה":{"g":"하다, 만들다","k":"h3","d":["עשׂשׂ","עושׂ","יעשׂ"]},"ראה":{"g":"보다","k":"h3","d":["ירא","רעה","רוא"]},"עלה":{"g":"올라가다","k":"h3","d":["עלל","עול","יעל"]},"שׁתה":{"g":"마시다","k":"h3","d":["שׁית","שׁתת","נשׁת"]},"צוה":{"g":"명령하다","k":"h3","d":["יצא","צוץ","נצה"]},"כלה":{"g":"마치다","k":"h3","d":["כלל","כול","יכל"]},"פנה":{"g":"돌이키다","k":"h3","d":["פון","פנן","נפן"]},"חיה":{"g":"살다","k":"h3","d":["היה","חוה","חיל"]},"רבה":{"g":"많아지다","k":"h3","d":["רבב","ריב","ירב"]},"בכה":{"g":"울다","k":"h3","d":["בוך","בכך","נבך"]},"קנה":{"g":"사다","k":"h3","d":["קון","קנן","נקן"]},"קום":{"g":"일어나다","k":"w2","d":["קמם","יקם","נקם"]},"שׁוב":{"g":"돌아오다","k":"w2","d":["ישׁב","שׁבה","נשׁב"]},"מות":{"g":"죽다","k":"w2","d":["מתת","ימת","מתה"]},"שׂים":{"g":"두다","k":"w2","d":["שׂמם","ישׂם","נשׂם"]},"בוא":{"g":"오다","k":"w2","d":["באה","יבא","נבא"]},"נוס":{"g":"도망하다","k":"w2","d":["נסס","נסה","ינס"]},"סור":{"g":"돌이키다, 떠나다","k":"w2","d":["סרר","יסר","נסר"]},"רום":{"g":"높다","k":"w2","d":["רמם","ירם","רמה"]},"כון":{"g":"굳게 서다","k":"w2","d":["כנן","יכן","נכן"]},"רוץ":{"g":"달리다","k":"w2","d":["רצץ","רצה","ירץ"]},"בין":{"g":"깨닫다","k":"w2","d":["בנה","בנן","נבן"]},"נוח":{"g":"쉬다","k":"w2","d":["נחה","ינח","נחם"]},"סבב":{"g":"돌다","k":"gem","d":["סוב","נסב","יסב"]},"תמם":{"g":"끝나다","k":"gem","d":["תום","נתם","יתם"]},"חלל":{"g":"시작하다, 더럽히다","k":"gem","d":["חול","יחל","נחל"]},"ארר":{"g":"저주하다","k":"gem","d":["אור","ירא","ארה"]},"קלל":{"g":"가볍다, 저주하다","k":"gem","d":["קול","קלה","נקל"]},"רעע":{"g":"악하다","k":"gem","d":["רוע","רעה","ירע"]},"חנן":{"g":"은혜 베풀다","k":"gem","d":["חנה","נחן","חון"]},"פרר":{"g":"깨뜨리다","k":"gem","d":["פרה","פור","נפר"]},"שׁמם":{"g":"황폐하다","k":"gem","d":["שׁמע","שׁמה","נשׁם"]},"מדד":{"g":"재다","k":"gem","d":["מוד","מדה","נמד"]},"נכה":{"g":"치다","k":"dbl","d":["כהה","יכה","כון"]},"נטה":{"g":"펴다, 기울이다","k":"dbl","d":["נטט","יטה","טוה"]},"ידה":{"g":"감사하다","k":"dbl","d":["ידע","הוד","דוה"]},"ירה":{"g":"가르치다","k":"dbl","d":["ירא","רוה","הרה"]},"יצא":{"g":"나가다","k":"dbl","d":["מצא","צוה","נצא"]},"נשׂא":{"g":"들다","k":"dbl","d":["נשׁא","שׂנא","שׂים"]},"ירא":{"g":"두려워하다","k":"dbl","d":["ראה","ירה","רוא"]}}}</script>
+<script>
+(() => {
+'use strict';
+
+// ───────── 데이터 ─────────
+const L = JSON.parse(document.getElementById('lessons').textContent);
+const DAYS = L.days, TABLES = L.tables, VERBS = L.verbs;
+const CLS = Object.fromEntries(L.classes);
+const CLASS_KEYS = L.classes.map(c => c[0]);
+const WEAK = CLASS_KEYS.filter(k => k !== 'strong');
+let CARDS = null, BYID = {}, cardErr = false;
+
+const STEM = {q:'칼', N:'니팔', p:'피엘', P:'푸알', t:'히트파엘', h:'히필', H:'호팔'};
+const STEM_ORDER = ['q','N','p','P','t','h','H'];
+const GRP = {p:'PF', q:'PF', i:'IMPF', j:'IMPF', h:'IMPF', w:'WAYY', v:'IMV', r:'PTC', s:'PTC', a:'INF', c:'INF'};
+const GRP_LABEL = {PF:'완료', IMPF:'미완료', WAYY:'바브연속 미완료', IMV:'명령', PTC:'분사', INF:'부정사'};
+const GRP_ORDER = ['PF','IMPF','WAYY','IMV','PTC','INF'];
+const CONJ = {p:'완료', q:'바브연속 완료', i:'미완료', j:'지시형', h:'청유형', w:'바브연속 미완료', v:'명령', r:'분사', s:'수동 분사', a:'부정사 절대형', c:'부정사 연계형'};
+// 사용자가 익힌 순서: 3남단, 3여단, 2남단, 2여단, 1단, 이어서 복수
+const PGN = {'3ms':'3남단','3fs':'3여단','2ms':'2남단','2fs':'2여단','1cs':'1단','3mp':'3남복','3fp':'3여복','3cp':'3복','2mp':'2남복','2fp':'2여복','1cp':'1복'};
+const FIN = ['3ms','3fs','2ms','2fs','1cs','3mp','3fp','2mp','2fp','1cp'];
+const IMV = ['2ms','2fs','2mp','2fp'];
+const PTC = ['ms','fs','mp','fp'];
+const PTC_LABEL = {ms:'남단', fs:'여단', mp:'남복', fp:'여복'};
+const ROWS = {
+  pf:   ['3남단','3여단','2남단','2여단','1단','3복','2남복','2여복','1복'],
+  impf: ['3남단','3여단','2남단','2여단','1단','3남복','3여복','2남복','2여복','1복'],
+  imv:  ['2남단','2여단','2남복','2여복'],
+  ptc:  ['남단','여단','남복','여복'],
+};
+const SING = {pf:5, impf:5, imv:2, ptc:2};
+const GROUPS = [['강동사로 기준선 잡기',1,5],['후음과 알렙',6,11],['첫 글자가 사라지는 동사',12,18],['끝 글자가 ה인 동사',19,23],['두 글자로 줄어드는 동사',24,28],['종합',29,30]];
+const PLAN = [['원리','1분'],['낭송','3분'],['파싱','5분'],['백지 쓰기','1분']];
+
+// ───────── 도우미 ─────────
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const he = s => `<span class="he" dir="rtl" lang="he">${esc(s)}</span>`;
+const HEB_RUN = /[\u0590-\u05FF]+(?:[ \u05BE][\u0590-\u05FF]+)*/g;
+const mixed = s => esc(s).replace(HEB_RUN, m => `<span class="he" dir="rtl" lang="he">${m}</span>`);
+const prin = s => esc(s).replace(/\{\{(.+?)\}\}/g, (_, m) => `<span class="he" dir="rtl" lang="he">${m}</span>`);
+const hebOnly = s => /[\u0590-\u05FF]/.test(s) && !/[가-힣A-Za-z]/.test(s);
+const dayNum = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const mmss = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+// ───────── 진도 저장 (이 기기 + 구글 시트 동기화) ─────────
+const KEY = 'hebrew10.v1', CFG = 'hebrew10.sync';
+const APPCFG = window.APP_CONFIG || {};
+const CONF_URL = String(APPCFG.SCRIPT_URL || '').trim();
+const okUrl = u => { try { const x = new URL(u); return x.protocol === 'https:' && x.hostname === 'script.google.com' && /^\/(a\/macros\/[^/]+|macros)\/s\/[\w-]+\/exec$/.test(x.pathname); } catch (e) { return false; } };
+const SHEET_URL = /^https:\/\/docs\.google\.com\/spreadsheets\//.test(String(APPCFG.SHEET_URL || '').trim()) ? String(APPCFG.SHEET_URL).trim() : '';
+const blank = () => ({v:1, updated:0, done:{}, days:[], cards:{}, stats:{}, writes:{}});
+const BADKEY = k => !/^[A-Za-z0-9][\w-]{0,59}$/.test(k) || k === 'constructor' || k === 'prototype';
+const nums = (a, n) => Array.isArray(a) && a.length === n && a.every(x => typeof x === 'number' && isFinite(x));
+// 밖에서 들어온 기록(시트, 백업 코드)은 모양을 확인한 것만 받는다.
+function clean(j) {
+  if (!j || typeof j !== 'object' || j.v !== 1) return null;
+  const p = blank();
+  p.updated = typeof j.updated === 'number' ? j.updated : 0;
+  for (const [k, v] of Object.entries(j.done || {})) if (!BADKEY(k) && typeof v === 'number') p.done[k] = v;
+  if (Array.isArray(j.days)) p.days = j.days.filter(x => typeof x === 'number').slice(-120);
+  for (const [k, v] of Object.entries(j.cards || {})) if (!BADKEY(k) && nums(v, 4)) p.cards[k] = v.slice();
+  for (const [k, v] of Object.entries(j.stats || {})) if (!BADKEY(k) && nums(v, 2)) p.stats[k] = v.slice();
+  for (const [k, v] of Object.entries(j.writes || {})) if (!BADKEY(k) && nums(v, 2)) p.writes[k] = v.slice();
+  return p;
+}
+function load() {
+  try { const p = clean(JSON.parse(localStorage.getItem(KEY))); if (p) return p; } catch (e) {}
+  return blank();
+}
+let P = load();
+let cfg = (() => { try { const c = JSON.parse(localStorage.getItem(CFG)); return c && typeof c === 'object' ? c : {}; } catch (e) { return {}; } })();
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+const keepCfg = () => { try { localStorage.setItem(CFG, JSON.stringify(cfg)); } catch (e) {} };
+function save() { P.updated = Date.now(); keep(); pushSoon(); }
+const scriptUrl = () => okUrl(CONF_URL) ? CONF_URL : okUrl(cfg.url) ? cfg.url : '';
+const linked = () => !!(scriptUrl() && cfg.code);
+
+// 두 기기의 기록을 합친다: 마친 과와 학습일은 합집합, 카드와 통계는 더 많이 푼 쪽.
+function merge(a, b) {
+  const m = blank(), keys = (x, y) => new Set(Object.keys(x).concat(Object.keys(y)));
+  m.updated = Math.max(a.updated || 0, b.updated || 0);
+  for (const k of keys(a.done, b.done)) m.done[k] = Math.min(a.done[k] === undefined ? Infinity : a.done[k], b.done[k] === undefined ? Infinity : b.done[k]);
+  m.days = [...new Set(a.days.concat(b.days))].sort((x, y) => x - y).slice(-120);
+  for (const k of keys(a.cards, b.cards)) { const x = a.cards[k], y = b.cards[k]; m.cards[k] = !x ? y : !y ? x : (y[2] > x[2] || (y[2] === x[2] && y[1] > x[1]) ? y : x); }
+  for (const f of ['stats', 'writes']) for (const k of keys(a[f], b[f])) { const x = a[f][k], y = b[f][k]; m[f][k] = !x ? y : !y ? x : (y[0] > x[0] ? y : x); }
+  return m;
+}
+const stable = o => JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().reduce((acc, x) => (acc[x] = v[x], acc), {}) : v);
+const sig = p => stable({done:p.done, days:p.days, cards:p.cards, stats:p.stats, writes:p.writes});
+// 시트의 「학습일지」와 「유형별 정답률」에 사람이 읽을 수 있게 적을 내용
+const dateOf = n => new Date(n * 864e5).toISOString().slice(0, 10);
+function sheetView() {
+  return {
+    log: Object.keys(P.done).map(k => +k.slice(1)).filter(n => DAYS[n - 1]).sort((a, b) => a - b).map(n => [n, DAYS[n - 1].title, dateOf(P.done['d' + n])]),
+    stats: CLASS_KEYS.filter(k => P.stats[k]).map(k => [CLS[k], P.stats[k][0], P.stats[k][1], Math.round(100 * P.stats[k][1] / Math.max(1, P.stats[k][0])) + '%']),
+  };
+}
+
+let syncState = 'local', syncMsg = '', busy = false, dirty = false, pushT = 0;
+const SYNC_LABEL = {on:'구글 시트에 저장 중', wait:'동기화 중', err:'동기화 확인 필요', off:'연결 대기 중', local:'이 기기에만 저장'};
+function syncText() {
+  if (syncState === 'on') return '구글 시트에 연결되어 있습니다. 답을 확인할 때마다 몇 초 뒤 자동으로 저장됩니다.';
+  if (syncState === 'wait') return '구글 시트와 기록을 맞추는 중입니다.';
+  if (syncState === 'err' || syncState === 'off') return syncMsg;
+  return '지금은 이 기기의 브라우저에만 저장됩니다. 기기를 바꾸면 기록이 따라오지 않습니다.';
+}
+function setSync(state, msg) {
+  syncState = state; syncMsg = msg || '';
+  const el = document.getElementById('sync');
+  if (el) { el.classList.toggle('on', state === 'on'); el.classList.toggle('err', state === 'err'); el.lastElementChild.textContent = SYNC_LABEL[state]; }
+  const st = document.getElementById('sync-status');
+  if (st) { st.textContent = syncText(); st.className = 'small' + (state === 'err' ? ' bad' : state === 'on' ? ' good' : ' muted'); }
+}
+// 동기화 코드는 주소가 아니라 요청 본문에 넣어 보낸다.
+async function call(body) {
+  const fail = kind => { const x = new Error(kind); x.kind = kind; return x; };
+  let r;
+  try { r = await fetch(scriptUrl(), {method:'POST', body: JSON.stringify(Object.assign({code: cfg.code}, body)), redirect:'follow', cache:'no-store'}); }
+  catch (e) { throw fail('net'); }
+  let j = null; try { j = await r.json(); } catch (e) {}
+  if (!r.ok || !j) throw fail('reply');
+  if (!j.ok) throw fail(j.error === 'code' || j.error === 'locked' ? j.error : 'fail');
+  return j;
+}
+// 가져오기 → 합치기 → 달라졌으면 올리기. 성공하면 true.
+async function syncNow() {
+  if (!linked() || busy) return false;
+  busy = true; clearTimeout(pushT); setSync('wait');
+  let ok = false;
+  try {
+    const remote = clean((await call({op:'get'})).data);
+    let far = true;
+    if (remote) {
+      const before = sig(P), m = merge(P, remote);
+      const local = sig(m) !== before; far = sig(m) !== sig(remote);
+      P = m; keep();
+      if (local && !S.sess) render(true);
+    }
+    if (far && P.updated) await call({op:'put', data:P, view:sheetView()});
+    dirty = false; cfg.last = Date.now(); keepCfg(); setSync('on'); ok = true;
+  } catch (e) {
+    if (e.kind === 'code') setSync('err', '동기화 코드가 맞지 않습니다. 처음 연결할 때 정한 코드를 넣어 주세요.');
+    else if (e.kind === 'locked') setSync('err', '코드를 여러 번 틀려 잠겼습니다. 10분 뒤에 다시 시도해 주세요.');
+    else if (e.kind === 'reply') setSync('err', '웹 앱이 답하지 않습니다. 배포할 때 액세스 권한을 「모든 사용자」로 했는지, 주소가 /exec로 끝나는지 확인해 주세요.');
+    else if (e.kind === 'net') setSync('off', '인터넷에 연결되지 않았습니다. 기록은 이 기기에 남아 있고, 연결되면 다시 맞춥니다.');
+    else setSync('err', '시트에 저장하지 못했습니다. Apps Script를 새 버전으로 배포했는지 확인해 주세요.');
+  }
+  busy = false;
+  if (ok && dirty) pushSoon();
+  return ok;
+}
+function pushSoon() { if (!linked()) return; dirty = true; if (busy) return; clearTimeout(pushT); pushT = setTimeout(syncNow, 4000); }
+function initSync() {
+  setSync(linked() ? 'wait' : 'local');
+  if (linked()) syncNow();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && linked() && Date.now() - (cfg.last || 0) > 60000) syncNow();
+  });
+  window.addEventListener('online', () => { if (linked()) syncNow(); });
+}
+
+// ───────── 카드 상태와 선택 ─────────
+const ck = id => id.replace(/[.:]/g, '_');
+const cs = id => P.cards[ck(id)];            // [상자, 다음 복습일, 본 횟수, 틀린 횟수]
+const isDue = c => { const s = cs(c.id); return !!s && s[1] <= dayNum(); };
+const inPool = (c, pool) => pool.some(f => (!f.k || f.k.includes(c.k)) && (!f.r || f.r.includes(c.r)) && (!f.s || f.s.includes(c.s)) && (!f.g || f.g.includes(GRP[c.c])));
+const weakFirst = list => list.map(c => { const s = cs(c.id); return [s[0] * 100 + s[1] + Math.random(), c]; }).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+const commonFirst = list => list.map(c => [Math.log(1 + c.n) * (0.5 + Math.random()), c]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+
+function pickForDay(day) {
+  const total = day.review ? 10 : 8;
+  const pool = CARDS.filter(c => inPool(c, day.pool));
+  const out = [], used = new Set(), perRoot = {};
+  const add = (c, cap, limit) => {
+    if (out.length >= (limit || total) || used.has(c.id) || (perRoot[c.r] || 0) >= cap) return;
+    used.add(c.id); perRoot[c.r] = (perRoot[c.r] || 0) + 1; out.push(c);
+  };
+  const seen = pool.filter(c => cs(c.id)), unseen = pool.filter(c => !cs(c.id));
+  if (day.review) {
+    weakFirst(seen.filter(isDue)).forEach(c => add(c, 2));
+    shuffle(unseen).forEach(c => add(c, 2));
+    weakFirst(seen).forEach(c => add(c, 3));
+  } else {
+    const older = weakFirst(CARDS.filter(c => isDue(c) && !inPool(c, day.pool))).slice(0, 3);
+    const nNew = total - older.length;
+    commonFirst(unseen).forEach(c => add(c, 2, nNew));
+    weakFirst(seen).forEach(c => add(c, 3, nNew));
+    older.forEach(c => { used.add(c.id); out.push(c); });
+    shuffle(pool).forEach(c => add(c, 9));
+  }
+  return shuffle(out).map(c => c.id);
+}
+function pickPractice(classes) {
+  const T = dayNum();
+  const scored = CARDS.filter(c => classes.includes(c.k)).map(c => {
+    const s = cs(c.id);
+    const pr = s && s[1] <= T ? s[0] * 0.1 : !s ? 1 : 2 + s[0] * 0.1;
+    return [pr + Math.random() * 0.6, c];
+  }).sort((a, b) => a[0] - b[0]);
+  const out = [], perRoot = {};
+  for (const [, c] of scored) {
+    if (out.length >= 10) break;
+    if ((perRoot[c.r] || 0) >= 2) continue;
+    perRoot[c.r] = (perRoot[c.r] || 0) + 1; out.push(c);
+  }
+  return shuffle(out).map(c => c.id);
+}
+function record(card, ok) {
+  const T = dayNum(), k = ck(card.id), s = P.cards[k] || [0, T, 0, 0];
+  s[2]++;
+  if (ok) { s[0] = Math.min(5, s[0] + 1); s[1] = T + [1, 2, 4, 8, 16][s[0] - 1]; }
+  else { s[0] = 0; s[1] = T + 1; s[3]++; }
+  P.cards[k] = s;
+  const st = P.stats[card.k] || [0, 0]; st[0]++; if (ok) st[1]++; P.stats[card.k] = st;
+  save();
+}
+
+// ───────── 채점 ─────────
+function analyses(card) {
+  return [{r:card.r, s:card.s, c:card.c, p:card.p}].concat((card.alt || []).map(a => ({r:a[0], s:a[1], c:a[2], p:a[3]})));
+}
+function pgnOk(a, sel, g) {
+  if (g === 'INF') return true;
+  if (g === 'PTC') return sel === a.p.slice(0, 2);
+  if (a.p === sel) return true;
+  if (a.p === '3cp') return sel === '3mp' || sel === '3fp';
+  if (g === 'IMPF' || g === 'WAYY') return [['3fs','2ms'],['3fp','2fp']].some(x => x.includes(a.p) && x.includes(sel));
+  return false;
+}
+function grade(card, sel) {
+  let best = null, top = -1;
+  analyses(card).forEach((a, i) => {
+    const g = GRP[a.c];
+    const f = {r: sel.r === a.r, s: sel.s === a.s, g: sel.g === g, p: sel.g === g && pgnOk(a, sel.p, g)};
+    const score = f.r + f.s + f.g + f.p - i * 0.01;
+    if (score > top) { top = score; best = {a, f, full: f.r && f.s && f.g && f.p}; }
+  });
+  return {ok: best.full, f: best.f, viaAlt: best.full && best.a.c + best.a.p + best.a.s + best.a.r !== card.c + card.p + card.s + card.r};
+}
+function parseLabel(a) {
+  const g = GRP[a.c];
+  let pg = '';
+  if (g === 'PTC') pg = ({m:'남', f:'여'}[a.p[0]] || '') + ({s:'단', p:'복'}[a.p[1]] || '') + (a.p[2] === 'c' ? ' 연계형' : '');
+  else if (g !== 'INF') pg = PGN[a.p] || a.p;
+  return [STEM[a.s], CONJ[a.c], pg].filter(Boolean).join(' · ');
+}
+
+// ───────── 왜 그런 꼴인가 ─────────
+const STEM_HINT = {
+  N: '니팔 표지: 완료와 분사는 {{נ}} 접두, 미완료·명령·부정사는 첫 어근 다게쉬에 카메츠.',
+  p: '피엘 표지: 둘째 어근 다게쉬. 미완료와 분사는 접두어 슈바.',
+  P: '푸알 표지: 둘째 어근 다게쉬에 첫 어근 아래 u 소리.',
+  t: '히트파엘 표지: {{הִתְ}} 접두(미완료 {{יִתְ}}, 분사 {{מִתְ}})에 둘째 어근 다게쉬.',
+  h: '히필 표지: 완료 {{ה}} 접두, 미완료 접두어 a 소리, 분사 {{מַ}}.',
+  H: '호팔 표지: 접두어 아래 o/u 소리.',
+};
+const ROOT_HINT = {
+  'נתן': '{{נתן}}은 첫 {{נ}}도 끝 {{נ}}도 동화됩니다. 명령 {{תֵּן}}, 부정사 {{תֵּת}}.',
+  'לקח': '{{לקח}}는 {{ל}}이 {{נ}}처럼 동화됩니다. {{יִקַּח}}, {{קַח}}, {{קַחַת}}.',
+  'הלך': '{{הלך}}는 미완료·명령·부정사에서 I-י처럼 변합니다. {{יֵלֵךְ}}, {{לֵךְ}}, {{לֶכֶת}}.',
+  'אמר': 'I-א: 칼 미완료 접두어가 홀렘이고 알렙은 소리가 없습니다.',
+  'אכל': 'I-א: 칼 미완료 접두어가 홀렘이고 알렙은 소리가 없습니다.',
+  'ראה': '{{ראה}}(보다)와 {{ירא}}(두려워하다)를 구별합니다. {{וַיַּרְא}} 대 {{וַיִּירָא}}.',
+  'ירא': '{{ירא}}(두려워하다)는 {{י}}가 남습니다. {{יִירָא}}. {{ראה}}(보다)의 {{יִרְאֶה}} 와 구별합니다.',
+  'נכה': '{{נכה}}는 {{נ}} 동화와 III-ה가 겹칩니다. 바브연속은 {{וַיַּךְ}}.',
+  'יכל': '{{יכל}}의 미완료는 {{יוּכַל}} 꼴입니다.',
+  'בוא': '{{בוא}}는 II-ו에 III-א가 겹칩니다. 알렙은 소리가 없습니다.',
+  'יצא': '{{יצא}}는 I-י에 III-א가 겹칩니다. {{יֵצֵא}}, {{צֵאת}}, 히필 {{הוֹצִיא}}.',
+  'נשׂא': '{{נשׂא}}는 I-נ에 III-א가 겹칩니다. {{יִשָּׂא}}, {{שָׂא}}, {{שְׂאֵת}}.',
+  'היה': '{{היה}}: 바브연속 {{וַיְהִי}}, 지시형 {{יְהִי}}, 부정사 {{הֱיוֹת}}.',
+};
+function classHint(c) {
+  const g = GRP[c.c], s = c.s;
+  const pre = g === 'IMPF' || g === 'WAYY';
+  switch (c.k) {
+    case 'g1':
+      if (s === 'N' && g !== 'PF' && g !== 'PTC') return 'I-후음 니팔: 후음이 다게쉬를 받지 못해 접두어 히렉이 체레로 길어집니다.';
+      if (s === 'h' || s === 'H') return 'I-후음 히필·호팔: 접두어 뒤 후음 아래 합성 슈바가 옵니다.';
+      if (pre) return 'I-후음: 접두어 모음이 낮아지고 후음 아래 합성 슈바가 옵니다.';
+      return 'I-후음: 단순 슈바 자리에 합성 슈바가 옵니다.';
+    case 'g2':
+      if (s === 'p' || s === 'P' || s === 't') return 'II-후음: 둘째 어근이 다게쉬를 받지 못합니다. 앞 모음이 길어지거나 그대로 남습니다.';
+      return 'II-후음: 소리 나는 슈바 자리에 하텝 파타흐, 어간 모음은 a를 좋아합니다.';
+    case 'g3': return 'III-후음: 어간 모음 a, 긴 모음 뒤에는 숨은 파타흐가 옵니다.';
+    case 'a3': return 'III-א: 음절을 닫는 알렙은 소리가 없고 앞 모음이 길어집니다.';
+    case 'n1':
+      if (s === 'q' && pre) return '접두어 뒤 글자의 다게쉬는 동화된 {{נ}}의 흔적입니다.';
+      if (s === 'q' && (g === 'IMV' || g === 'INF')) return 'I-נ: 명령에서 {{נ}}이 떨어지고 부정사에 {{ת}}가 붙기도 합니다. o형은 {{נ}}을 지킵니다.';
+      if (s === 'h' || s === 'H') return 'I-נ 히필·호팔: 접두어 뒤에서 {{נ}}이 늘 동화되어 첫 글자에 다게쉬가 옵니다.';
+      if (s === 'N' && (g === 'PF' || g === 'PTC')) return 'I-נ 니팔 완료·분사: 어근의 {{נ}}이 동화되어 둘째 글자에 다게쉬가 옵니다.';
+      return 'I-נ: 접두어가 없는 형태에서는 {{נ}}이 그대로 보입니다.';
+    case 'y1':
+      if (s === 'q' && pre) return 'I-י 칼: 접두어 체레(또는 히렉 요드)가 표지입니다.';
+      if (s === 'q' && (g === 'IMV' || g === 'INF')) return 'I-י 칼: 명령은 두 글자, 부정사는 {{ת}}가 붙은 세골형입니다.';
+      if (s === 'h') return 'I-י 히필: 접두어 뒤에 홀렘 바브가 섭니다. 본래의 {{ו}}가 돌아온 것입니다.';
+      if (s === 'H') return 'I-י 호팔: 접두어 뒤에 슈렉이 섭니다.';
+      if (s === 'N') return 'I-י 니팔: 완료와 분사는 {{נוֹ}}, 미완료는 {{ו}}가 자음으로 서서 다게쉬를 받습니다.';
+      return 'I-י: 완료와 분사는 규칙대로 변합니다.';
+    case 'h3':
+      if (g === 'PF') return 'III-ה 완료: 3남단 카메츠 헤, 자음 어미 앞 히렉 요드, 3복은 바로 슈렉.';
+      if (g === 'WAYY') return 'III-ה 바브연속: 끝의 {{ה}}가 떨어진 단축형이 많습니다.';
+      if (g === 'IMPF') return 'III-ה 미완료: 세골 헤로 끝나고, 모음 어미 앞에서는 {{ה}}가 떨어집니다.';
+      if (g === 'IMV') return 'III-ה 명령: 2남단은 체레 헤로 끝납니다.';
+      if (g === 'INF') return 'III-ה 부정사: 연계형은 {{וֹת}} 으로 끝납니다.';
+      return 'III-ה 분사: 남단 세골 헤, 여단 카메츠 헤.';
+    case 'w2':
+      if (s === 'q' && (g === 'PF' || g === 'PTC')) return 'II-ו/י: 자음 둘만 남습니다. 완료 3남단과 분사 남단은 같은 꼴입니다.';
+      if (s === 'q' && g === 'WAYY') return 'II-ו/י 바브연속: 강세가 앞으로 가서 끝 음절이 짧아집니다.';
+      if (s === 'q') return 'II-ו/י 칼: 접두어 카메츠에 긴 어간 모음. 명령과 부정사는 어간 그대로입니다.';
+      if (s === 'h') return 'II-ו/י 히필: 완료 접두어 체레, 미완료 접두어 카메츠에 히렉 요드, 분사 {{מֵ}}.';
+      if (s === 'H') return 'II-ו/י 호팔: 접두어 뒤 슈렉.';
+      if (s === 'N') return 'II-ו/י 니팔: {{נָ}} 접두에 어간 홀렘.';
+      return 'II-ו/י: 가운데 글자가 사라집니다.';
+    case 'gem': return '쌍동근: 같은 두 글자가 하나로 합쳐지고, 어미가 붙으면 다게쉬로 드러납니다.';
+    case 'dbl': return '이중 약동사: 두 가지 원리가 한 단어에 겹칩니다.';
+  }
+  return '';
+}
+function hintsFor(c) {
+  const out = [];
+  if (ROOT_HINT[c.r]) out.push(ROOT_HINT[c.r]);
+  const h = classHint(c); if (h && !(ROOT_HINT[c.r] && c.k === 'dbl')) out.push(h);
+  if (STEM_HINT[c.s]) out.push(STEM_HINT[c.s]);
+  return out.slice(0, 3);
+}
+
+// ───────── 화면 상태 ─────────
+const S = {sess: null, tclass: null, pclasses: null};
+const route = () => { const r = location.hash.replace('#', ''); return ['today','course','tables','practice','sync'].includes(r) ? r : 'today'; };
+const nextDay = () => { for (let n = 1; n <= DAYS.length; n++) if (!P.done['d' + n]) return n; return null; };
+const doneCount = () => Object.keys(P.done).length;
+function streak() {
+  const set = new Set(P.days); let T = dayNum(), n = 0;
+  if (!set.has(T)) T--;
+  while (set.has(T)) { n++; T--; }
+  return n;
+}
+const dueCount = () => CARDS ? CARDS.filter(isDue).length : null;
+
+// ───────── 변화표 ─────────
+function tableHTML(id, veiled) {
+  const t = TABLES[id]; if (!t) return '';
+  const hid = veiled ? ' hid' : '';
+  let body = '';
+  if (t.type === 'para') {
+    const labels = ROWS[t.kind];
+    body = '<table><tbody>' + t.forms.map((f, i) =>
+      `<tr${i === SING[t.kind] ? ' class="gap"' : ''}><td class="lab">${labels[i]}</td><td class="h hd${hid}" dir="rtl" lang="he">${esc(f)}</td></tr>`).join('') + '</tbody></table>';
+  } else {
+    const cell = (c, i) => hebOnly(c)
+      ? `<td class="h${i > 0 ? ' hd' + hid : ''}" dir="rtl" lang="he">${esc(c)}</td>`
+      : `<td class="lab">${mixed(c)}</td>`;
+    body = '<table><thead><tr>' + t.head.map(h => `<th>${mixed(h)}</th>`).join('') + '</tr></thead><tbody>' +
+      t.rows.map(r => '<tr>' + r.map(cell).join('') + '</tr>').join('') + '</tbody></table>';
+  }
+  return `<article class="tbl${t.type === 'grid' ? ' grid' : ''}" data-tbl="${id}">
+    <header><h3>${mixed(t.title)}</h3><button class="veil-btn" data-act="veil" aria-pressed="${veiled ? 'true' : 'false'}">가리고 떠올리기</button></header>
+    <div class="scroll">${body}</div></article>`;
+}
+
+// ───────── 화면: 오늘 ─────────
+function statBars() {
+  const rows = CLASS_KEYS.filter(k => P.stats[k] && P.stats[k][0] > 0).map(k => {
+    const [n, ok] = P.stats[k]; return {k, n, ok, acc: ok / n};
+  }).sort((a, b) => a.acc - b.acc);
+  if (!rows.length) return '<p class="muted small">첫 파싱을 마치면 유형별 정답률이 여기에 쌓입니다. 정답률이 낮은 유형부터 위에 보입니다.</p>';
+  return '<div class="bars">' + rows.map(r =>
+    `<div class="bar ${r.acc < 0.6 ? 'low' : r.acc < 0.85 ? 'mid' : ''}"><span>${mixed(CLS[r.k])}</span><span class="track"><span class="fill" style="width:${Math.round(r.acc * 100)}%;display:block"></span></span><span class="num">${r.ok}/${r.n}</span></div>`).join('') + '</div>';
+}
+function viewToday() {
+  const n = nextDay(), T = dayNum();
+  const studiedToday = Object.values(P.done).includes(T);
+  const due = dueCount();
+  const figs = `<div class="figs">
+    <div class="fig"><b>${doneCount()}<span> / 30</span></b><span>마친 과</span></div>
+    <div class="fig"><b>${streak()}<span>일</span></b><span>연속 학습</span></div>
+    <div class="fig"><b>${due === null ? '–' : due}<span>장</span></b><span>복습할 카드</span></div></div>`;
+  let hero;
+  if (n === null) {
+    hero = `<section class="card today"><p class="eyebrow">30일 과정 완료</p><h1>이제는 복습 카드로 유지합니다</h1>
+      <p class="sub">복습일이 된 카드와 약한 유형을 자유 연습에서 하루 10문제씩 풉니다.</p>
+      <div class="rowx" style="margin-top:16px"><a class="btn primary" href="#practice" style="text-decoration:none">자유 연습으로</a><a class="btn" href="#course" style="text-decoration:none">과정 다시 보기</a></div></section>`;
+  } else {
+    const d = DAYS[n - 1];
+    hero = `<section class="card today">
+      <p class="eyebrow">${studiedToday ? '오늘 분량을 마쳤습니다 · 다음은 ' : ''}${n}일차 · ${mixed(CLS[d.cls])}</p>
+      <h1>${mixed(d.title)}</h1><p class="sub">${mixed(d.sub)}</p>
+      <ol class="plan">${PLAN.map(p => `<li><b>${p[0]}</b>${p[1]}</li>`).join('')}</ol>
+      <button class="btn primary wide" data-act="start" data-day="${n}">${studiedToday ? '다음 과 미리 하기' : n === 1 ? '첫 10분 시작하기' : '오늘 10분 시작하기'}</button></section>`;
+  }
+  const preview = n === null ? '' : `<h2>오늘 낭송할 표</h2>${tableHTML(DAYS[n - 1].write, false)}`;
+  return hero + figs + `<h2>유형별 정답률</h2>${statBars()}` + preview + footNote();
+}
+function footNote() {
+  return `<p class="note">파싱 문제는 모두 실제 구약 본문에서 가져왔습니다. 장절은 히브리어 성경 기준이라 시편 표제 등에서 개역개정과 한 절씩 다를 수 있습니다. 본문과 형태 분석: Open Scriptures Hebrew Bible (<a href="https://github.com/openscriptures/morphhb">github.com/openscriptures/morphhb</a>), CC BY 4.0. 본문은 Westminster Leningrad Codex.</p>`;
+}
+
+// ───────── 화면: 30일 과정 ─────────
+function viewCourse() {
+  const cur = nextDay();
+  return `<h1>30일 과정</h1><p class="lead">강동사 5일, 약동사 25일. 어느 과든 눌러서 다시 할 수 있습니다.</p>` +
+    GROUPS.map(([name, a, b]) => `<h2>${name}</h2><div class="stack" style="gap:6px">` +
+      DAYS.slice(a - 1, b).map((d, i) => {
+        const n = a + i, done = !!P.done['d' + n];
+        return `<button class="day${done ? ' done' : ''}${n === cur ? ' now' : ''}" data-act="start" data-day="${n}">
+          <span class="no">${n}</span><span><span class="t">${mixed(d.title)}</span><br><span class="s">${mixed(d.sub)}${d.review ? ' · 복습일' : ''}</span></span>
+          <span class="st">${done ? '완료' : n === cur ? '오늘' : ''}</span></button>`;
+      }).join('') + '</div>').join('');
+}
+
+// ───────── 화면: 변화표 ─────────
+function viewTables() {
+  const cur = nextDay();
+  if (!S.tclass) S.tclass = cur ? DAYS[cur - 1].cls : 'strong';
+  const ids = Object.keys(TABLES).filter(id => TABLES[id].k === S.tclass);
+  return `<h1>변화표</h1><p class="lead">모든 표는 3남단, 3여단, 2남단, 2여단, 1단, 이어서 복수 순서입니다.</p>
+    <div class="chips">${CLASS_KEYS.map(k => `<button class="chip" data-act="tclass" data-k="${k}" aria-pressed="${k === S.tclass}">${mixed(CLS[k])}</button>`).join('')}</div>
+    <div class="stack" style="margin-top:16px">${ids.map(id => tableHTML(id, false)).join('')}</div>`;
+}
+
+// ───────── 화면: 자유 연습 ─────────
+function viewPractice() {
+  if (!S.pclasses) {
+    const tried = WEAK.filter(k => P.stats[k] && P.stats[k][0] >= 4).sort((a, b) => P.stats[a][1] / P.stats[a][0] - P.stats[b][1] / P.stats[b][0]);
+    S.pclasses = tried.length ? tried.slice(0, 2) : WEAK.slice();
+  }
+  const count = CARDS ? CARDS.filter(c => S.pclasses.includes(c.k)).length : 0;
+  const due = CARDS ? CARDS.filter(c => S.pclasses.includes(c.k) && isDue(c)).length : 0;
+  return `<h1>자유 연습</h1><p class="lead">유형을 골라 10문제씩 풉니다. 복습일이 된 카드와 틀렸던 카드가 먼저 나옵니다.</p>
+    <div class="chips">${CLASS_KEYS.map(k => `<button class="chip" data-act="pclass" data-k="${k}" aria-pressed="${S.pclasses.includes(k)}">${mixed(CLS[k])}</button>`).join('')}</div>
+    <div class="rowx" style="margin-top:10px"><button class="btn ghost small" data-act="pall">약동사 전체 선택</button></div>
+    <div class="card" style="margin-top:14px"><p class="small muted">${cardErr ? '파싱 문제를 불러오지 못했습니다.' : !CARDS ? '파싱 문제를 불러오는 중입니다.' : `고른 유형의 카드 ${count}장 · 복습할 카드 ${due}장`}</p>
+      <button class="btn primary wide" style="margin-top:12px" data-act="pstart" ${CARDS && count ? '' : 'disabled'}>10문제 시작하기</button></div>
+    <h2>유형별 정답률</h2>${statBars()}` + footNote();
+}
+
+// ───────── 화면: 저장과 동기화 ─────────
+function viewSync() {
+  const last = cfg.last ? new Date(cfg.last).toLocaleString('ko-KR', {month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit'}) : '아직 없음';
+  const needUrl = !okUrl(CONF_URL);
+  return `<h1>저장과 동기화</h1>
+    <p class="lead">기록은 먼저 이 기기에 저장됩니다. 구글 시트에 연결해 두면 휴대폰과 컴퓨터가 같은 진도를 이어받습니다.</p>
+    <section class="card stack">
+      <h3 class="h-sm">구글 시트 동기화</h3>
+      <p id="sync-status" class="small ${syncState === 'err' ? 'bad' : syncState === 'on' ? 'good' : 'muted'}">${esc(syncText())}</p>
+      ${linked() ? `<p class="small muted">마지막 동기화: ${esc(last)}${SHEET_URL ? ` · <a href="${esc(SHEET_URL)}" target="_blank" rel="noopener">시트 열기</a>` : ''}</p>
+        <div class="rowx"><button class="btn primary" data-act="syncnow">지금 동기화</button><button class="btn" data-act="disconnect">이 기기에서 연결 끊기</button></div>`
+      : `${needUrl ? `<label class="small" for="gsurl">웹 앱 주소</label>
+        <input id="gsurl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">` : ''}
+        <label class="small" for="gscode">동기화 코드 (6자 이상)</label>
+        <input id="gscode" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="btn primary" data-act="connect">연결하기</button>
+        <ol class="howto small muted">
+          ${needUrl ? '<li>구글 스프레드시트를 새로 만들고, 확장 프로그램 → Apps Script에 <b>apps-script/Code.gs</b> 내용을 붙여 넣어 웹 앱으로 배포합니다. 자세한 순서는 저장소의 README에 있습니다.</li><li>배포하고 받은 웹 앱 주소를 위 칸에 붙여 넣습니다. <b>config.js</b>에 적어 두면 기기마다 붙여 넣지 않아도 됩니다.</li>' : ''}
+          <li>처음 연결할 때 넣은 코드가 이 시트의 동기화 코드가 됩니다. 다른 기기에서는 같은 코드를 넣습니다.</li>
+        </ol>
+        <p class="small muted">코드는 이 기기의 브라우저에만 보관되고 저장소에는 올라가지 않습니다. 기록은 내 구글 시트에만 저장됩니다.</p>`}
+    </section>
+    <h2>백업 코드</h2>
+    <section class="card stack">
+      <p class="small muted">시트 없이 옮길 때 씁니다. 지금 기기에서 코드를 복사하거나 파일로 받아, 새 기기에서 붙여 넣고 불러옵니다. 두 기기의 기록은 합쳐집니다.</p>
+      <div class="rowx"><button class="btn" data-act="copy">진도 코드 복사</button><button class="btn" data-act="download">파일로 내려받기</button></div>
+      <label class="small" for="imp">불러올 코드</label>
+      <textarea id="imp" rows="3" spellcheck="false" placeholder='{"v":1, …}'></textarea>
+      <div class="rowx"><button class="btn" data-act="import">불러오기</button><span id="imp-msg" class="small muted" role="status"></span></div>
+    </section>
+    <p class="note">마친 과 ${doneCount()} / 30 · 풀어 본 카드 ${Object.keys(P.cards).length}장이 이 기기에 저장되어 있습니다.</p>`;
+}
+const say = (id, text, cls) => { const el = document.getElementById(id); if (el) { el.textContent = text; el.className = 'small ' + (cls || 'muted'); } };
+
+// ───────── 화면: 세션 ─────────
+function startDay(n) {
+  S.sess = {mode:'day', day:n, step:0, ids:null, idx:0, res:[], start:Date.now(), sel:{r:null, s:null, g:null, p:null}, checked:null, shown:false, rootOpts:{}};
+  render();
+}
+function startPractice() {
+  const ids = pickPractice(S.pclasses);
+  S.sess = {mode:'practice', day:null, step:2, ids, base:ids.length, idx:0, res:[], start:Date.now(), sel:{r:null, s:null, g:null, p:null}, checked:null, shown:false, rootOpts:{}};
+  render();
+}
+function sessTop() {
+  const s = S.sess;
+  const steps = s.mode === 'day' ? ['원리','낭송','파싱','백지 쓰기'] : ['파싱'];
+  const at = s.mode === 'day' ? s.step : 0;
+  return `<div class="sess-top"><button class="btn ghost small" data-act="quit">그만하기</button>
+    <ol class="stepper">${steps.map((x, i) => `<li class="${i === at && s.step < 4 ? 'on' : i < at || s.step === 4 ? 'past' : ''}">${x}</li>`).join('')}</ol>
+    <span class="clock" id="clock">${clockText()}</span></div>`;
+}
+function clockText() {
+  const s = S.sess; if (!s) return '';
+  const t = (s.end || Date.now()) - s.start;
+  return s.mode === 'day' ? mmss(t) + ' / 10:00' : mmss(t);
+}
+function viewSession() {
+  const s = S.sess, d = s.day ? DAYS[s.day - 1] : null;
+  let body = '';
+  if (s.step === 0) {
+    body = `<p class="eyebrow pill">${s.day}일차 · ${mixed(CLS[d.cls])}</p><h1 style="margin-top:8px">${mixed(d.title)}</h1>
+      <p class="lead">원리 · 1분. 표를 보기 전에 무슨 일이 일어나는지 먼저 읽습니다.</p>
+      <div class="card">${d.principle.map(p => `<p class="prin">${prin(p)}</p>`).join('')}</div>
+      <div class="foot"><span></span><button class="btn primary" data-act="step" data-to="1">낭송으로</button></div>`;
+  } else if (s.step === 1) {
+    body = `<h1>낭송</h1><p class="lead">3분. 소리 내어 세 번 읽은 뒤 「가리고 떠올리기」를 눌러 한 칸씩 확인합니다.</p>
+      <div class="stack">${d.tables.map(id => tableHTML(id, false)).join('')}</div>
+      <div class="foot"><button class="btn ghost" data-act="step" data-to="0">원리 다시 보기</button><button class="btn primary" data-act="step" data-to="2">파싱으로</button></div>`;
+  } else if (s.step === 2) {
+    body = quizHTML();
+  } else if (s.step === 3) {
+    const t = TABLES[d.write];
+    body = `<h1>백지 쓰기</h1><p class="lead">1분. 종이에 <b>${mixed(t.title)}</b> 표를 ${t.type === 'para' ? '3남단부터 끝까지' : '기억나는 만큼'} 써 본 뒤 답을 확인합니다.</p>
+      ${s.shown ? tableHTML(d.write, false) + `<div class="foot"><button class="btn" data-act="wrote" data-ok="0">틀린 칸이 있어요</button><button class="btn primary" data-act="wrote" data-ok="1">다 맞았어요</button></div>`
+        : `<div class="card"><p class="prin">손으로 쓰는 1분이 눈으로 보는 10분보다 오래 남습니다. 다 쓴 뒤에 누릅니다.</p></div>
+           <div class="foot"><button class="btn ghost" data-act="wrote" data-ok="skip">오늘은 건너뛰기</button><button class="btn primary" data-act="show">답 확인하기</button></div>`}`;
+  } else {
+    body = summaryHTML();
+  }
+  return sessTop() + body;
+}
+function ensureCards() {
+  const s = S.sess;
+  if (s.ids || !CARDS) return;
+  s.ids = pickForDay(DAYS[s.day - 1]);
+  s.base = s.ids.length;
+}
+function quizHTML() {
+  const s = S.sess;
+  if (!CARDS) {
+    return `<h1>파싱</h1><div class="card"><p>${cardErr ? '파싱 문제를 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.' : '파싱 문제를 불러오는 중입니다.'}</p>
+      <div class="rowx" style="margin-top:12px">${cardErr ? '<button class="btn primary" data-act="reload">다시 불러오기</button>' : ''}${s.mode === 'day' ? '<button class="btn" data-act="step" data-to="3">백지 쓰기로 건너뛰기</button>' : ''}</div></div>`;
+  }
+  ensureCards();
+  if (!s.ids.length) return `<h1>파싱</h1><div class="card"><p>이 범위에는 풀 카드가 없습니다.</p></div><div class="foot"><span></span><button class="btn primary" data-act="step" data-to="${s.mode === 'day' ? 3 : 4}">다음</button></div>`;
+  const c = BYID[s.ids[s.idx]], sel = s.sel, ch = s.checked;
+  const toks = c.x.map((t, i) => { const w = esc(t.replace(/\//g, '')); return i === c.t ? `<mark>${w}</mark>` : w; });
+  let ctx = '';
+  toks.forEach((w, i) => { const mq = c.x[i] === '\u05BE' || (i > 0 && c.x[i - 1] === '\u05BE'); ctx += (i && !mq ? ' ' : '') + w; });
+  ctx = (c.e[0] ? '… ' : '') + ctx + (c.e[1] ? ' …' : '');
+  const segs = c.w.split('/');
+  const word = segs.slice(0, -1).map(x => `<span class="pre">${esc(x)}</span>`).join('') + esc(segs[segs.length - 1]);
+  if (!s.rootOpts[c.id]) s.rootOpts[c.id] = shuffle([c.r].concat(VERBS[c.r].d));
+  const cls = (field, val, truth) => {
+    if (!ch) return '';
+    if (truth) return ' right';
+    return !ch.ok && sel[field] === val ? ' wrong' : '';
+  };
+  const dis = ch ? ' disabled' : '';
+  const opt = (field, val, label, truth, isHe) =>
+    `<button class="opt${isHe ? ' he' : ''}${cls(field, val, truth)}" data-act="sel" data-f="${field}" data-v="${esc(val)}" aria-pressed="${sel[field] === val}"${isHe ? ' dir="rtl" lang="he"' : ''}${dis}>${esc(label)}</button>`;
+  const g0 = GRP[c.c];
+  const truthP = v => g0 === 'PTC' ? v === c.p.slice(0, 2) : (v === c.p || (c.p === '3cp' && v === '3mp'));
+  let pg = '';
+  const gShow = ch ? g0 : sel.g;
+  if (gShow === 'PTC') pg = `<div class="q-group"><h3>성 · 수</h3><div class="opts c4">${PTC.map(v => opt('p', v, PTC_LABEL[v], ch && truthP(v))).join('')}</div></div>`;
+  else if (gShow === 'IMV') pg = `<div class="q-group"><h3>인칭 · 성 · 수</h3><div class="opts c4">${IMV.map(v => opt('p', v, PGN[v], ch && truthP(v))).join('')}</div></div>`;
+  else if (gShow && gShow !== 'INF') pg = `<div class="q-group"><h3>인칭 · 성 · 수 <span class="hint">완료의 3복은 3남복을 고릅니다</span></h3><div class="opts c5">${FIN.map(v => opt('p', v, PGN[v], ch && truthP(v))).join('')}</div></div>`;
+  const ready = sel.r && sel.s && sel.g && (sel.g === 'INF' || sel.p);
+  let verdict = '';
+  if (ch) {
+    const hs = hintsFor(c);
+    const alts = (c.alt || []).slice(0, 2).map(a => (a[0] !== c.r ? a[0] + ' ' : '') + parseLabel({s:a[1], c:a[2], p:a[3]}));
+    verdict = `<div class="verdict${ch.ok ? '' : ' no'}">
+      <p class="v-head">${ch.ok ? (ch.viaAlt ? '맞습니다. 이 구절에서는 아래와 같이 쓰였습니다.' : '맞습니다.') : '다시 봅니다.'}</p>
+      <p class="parse">${he(c.r)} <span class="muted">${esc(VERBS[c.r].g)}</span> · ${esc(parseLabel(c))}</p>
+      ${hs.length || alts.length ? `<ul>${hs.map(h => `<li>${prin(h)}</li>`).join('')}${alts.length ? `<li>같은 꼴이 다른 분석으로도 나옵니다: ${mixed(alts.join(', '))}</li>` : ''}</ul>` : ''}</div>
+      <div class="foot"><span class="small muted">${s.idx + 1} / ${s.ids.length}</span><button class="btn primary" data-act="next">${s.idx + 1 < s.ids.length ? '다음 카드' : s.mode === 'day' ? '백지 쓰기로' : '결과 보기'}</button></div>`;
+  }
+  return `<div class="q-ref"><span>${esc(c.ref)}</span><span>${s.idx + 1} / ${s.ids.length}</span></div>
+    <p class="q-ctx" lang="he">${ctx}</p>
+    <p class="q-word" lang="he">${word}</p>
+    <div class="q-group"><h3>어근</h3><div class="opts c4">${s.rootOpts[c.id].map(v => opt('r', v, v, ch && v === c.r, true)).join('')}</div></div>
+    <div class="q-group"><h3>어간</h3><div class="opts c4">${STEM_ORDER.map(v => opt('s', v, STEM[v], ch && v === c.s)).join('')}</div></div>
+    <div class="q-group"><h3>형태</h3><div class="opts c3">${GRP_ORDER.map(v => opt('g', v, GRP_LABEL[v], ch && v === g0)).join('')}</div></div>
+    ${pg}
+    ${ch ? verdict : `<div class="foot"><button class="btn ghost" data-act="giveup">모르겠어요</button><button class="btn primary" data-act="check" ${ready ? '' : 'disabled'}>확인</button></div>`}`;
+}
+function check(giveUp) {
+  const s = S.sess, c = BYID[s.ids[s.idx]];
+  const g = giveUp ? {ok:false, f:{}, viaAlt:false} : grade(c, s.sel);
+  s.checked = g;
+  const retry = s.idx >= s.base;
+  s.res.push({id:c.id, ok:g.ok, retry});
+  record(c, g.ok);
+  if (!g.ok && !retry && s.ids.length - s.base < 3) s.ids.push(c.id);   // 틀린 카드는 끝에 한 번 더
+}
+function finish() {
+  const s = S.sess, T = dayNum();
+  s.end = Date.now(); s.step = 4;
+  if (s.mode === 'day') P.done['d' + s.day] = T;
+  if (!P.days.includes(T)) { P.days.push(T); P.days = P.days.slice(-120); }
+  save();
+}
+function summaryHTML() {
+  const s = S.sess, first = s.res.filter(r => !r.retry), ok = first.filter(r => r.ok).length;
+  const missed = [...new Set(first.filter(r => !r.ok).map(r => r.id))].map(id => BYID[id]).filter(Boolean);
+  const next = nextDay();
+  return `<p class="pill">${s.mode === 'day' ? s.day + '일차' : '자유 연습'}</p><h1 style="margin-top:8px">${s.mode === 'day' ? '오늘 10분을 마쳤습니다' : '연습을 마쳤습니다'}</h1>
+    <div class="figs"><div class="fig"><b>${ok}<span> / ${first.length}</span></b><span>파싱 정답</span></div>
+      <div class="fig"><b>${mmss(s.end - s.start)}</b><span>걸린 시간</span></div>
+      <div class="fig"><b>${streak()}<span>일</span></b><span>연속 학습</span></div></div>
+    ${missed.length ? `<h2>다시 볼 형태</h2><div class="card"><div class="missed">${missed.map(c => `<span class="he" dir="rtl" lang="he">${esc(c.w.replace(/\//g, ''))}</span><span>${he(c.r)} · ${esc(parseLabel(c))} <span class="muted small">${esc(c.ref)}</span></span>`).join('')}</div>
+      <p class="small muted" style="margin-top:10px">틀린 카드는 내일 복습으로 다시 나옵니다.</p></div>` : first.length ? '<p class="lead">틀린 카드가 없습니다. 맞힌 카드는 간격을 넓혀 가며 다시 나옵니다.</p>' : ''}
+    <div class="foot"><button class="btn" data-act="home">처음 화면으로</button>${s.mode === 'practice' ? '<button class="btn primary" data-act="pstart">10문제 더</button>' : next ? `<button class="btn primary" data-act="start" data-day="${next}">${next}일차 미리 하기</button>` : ''}</div>`;
+}
+
+// ───────── 그리기와 입력 ─────────
+function render(keepScroll) {
+  const app = document.getElementById('app');
+  document.body.classList.toggle('in-session', !!S.sess);
+  if (S.sess) app.innerHTML = viewSession();
+  else {
+    const r = route();
+    app.innerHTML = ({today:viewToday, course:viewCourse, tables:viewTables, practice:viewPractice, sync:viewSync})[r]();
+    document.querySelectorAll('.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + r) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  }
+  if (!keepScroll) window.scrollTo(0, 0);
+}
+function resetCard() { const s = S.sess; s.sel = {r:null, s:null, g:null, p:null}; s.checked = null; }
+
+document.addEventListener('click', e => {
+  const hidCell = e.target.closest('td.hid');
+  if (hidCell) { hidCell.classList.remove('hid'); return; }
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const act = el.dataset.act, s = S.sess;
+  if (act === 'veil') {
+    const art = el.closest('.tbl'), on = el.getAttribute('aria-pressed') !== 'true';
+    el.setAttribute('aria-pressed', on);
+    art.querySelectorAll('td.hd').forEach(td => td.classList.toggle('hid', on));
+  } else if (act === 'start') { startDay(+el.dataset.day); }
+  else if (act === 'tclass') { S.tclass = el.dataset.k; render(true); }
+  else if (act === 'pclass') {
+    const k = el.dataset.k; S.pclasses = S.pclasses.includes(k) ? S.pclasses.filter(x => x !== k) : S.pclasses.concat(k); render(true);
+  } else if (act === 'pall') { S.pclasses = WEAK.slice(); render(true); }
+  else if (act === 'pstart') { if (CARDS && S.pclasses && S.pclasses.length) startPractice(); }
+  else if (act === 'quit' || act === 'home') { S.sess = null; if (location.hash !== '#today') location.hash = '#today'; else render(); }
+  else if (act === 'reload') { loadCards(); render(true); }
+  else if (act === 'connect') {
+    const urlBox = document.getElementById('gsurl');
+    const url = urlBox ? urlBox.value.trim() : '', code = (document.getElementById('gscode').value || '').trim();
+    if (urlBox && !okUrl(url)) { setSync('err', '웹 앱 주소를 확인해 주세요. https://script.google.com/macros/s/…/exec 꼴이어야 합니다.'); return; }
+    if (code.length < 6) { setSync('err', '동기화 코드는 6자 이상으로 정해 주세요.'); return; }
+    cfg = {url: url, code: code, last: 0};
+    el.disabled = true;
+    syncNow().then(ok => { if (ok) keepCfg(); else { const st = syncState, m = syncMsg; cfg = {}; keepCfg(); setSync(st === 'off' ? 'err' : st, m); } if (!S.sess && route() === 'sync') { const st = syncState, m = syncMsg; render(true); setSync(st, m); } });
+  } else if (act === 'syncnow') { syncNow().then(() => { if (!S.sess && route() === 'sync') { const st = syncState, m = syncMsg; render(true); setSync(st, m); } }); }
+  else if (act === 'disconnect') { cfg = {}; keepCfg(); clearTimeout(pushT); setSync('local'); render(true); }
+  else if (act === 'copy') {
+    const text = JSON.stringify(P), box = document.getElementById('imp');
+    const fallback = () => { box.value = text; box.focus(); box.select(); say('imp-msg', '아래 칸의 내용을 직접 복사해 주세요.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => say('imp-msg', '복사했습니다. 새 기기에서 붙여 넣고 불러오기를 누릅니다.', 'good'), fallback); else fallback();
+  } else if (act === 'download') {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(P)], {type:'application/json'}));
+    a.download = 'hebrew10-progress.json'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  } else if (act === 'import') {
+    let got = null; try { got = clean(JSON.parse(document.getElementById('imp').value)); } catch (e) {}
+    if (!got) { say('imp-msg', '코드를 읽지 못했습니다. 복사한 내용 전체를 붙여 넣었는지 확인해 주세요.', 'bad'); return; }
+    P = merge(P, got); save(); render(true);
+    say('imp-msg', '불러왔습니다. 지금 기록과 합쳤습니다.', 'good');
+  }
+  else if (!s) return;
+  else if (act === 'step') {
+    s.step = +el.dataset.to;
+    if (s.step === 2) ensureCards();
+    if (s.step === 4) finish();
+    render();
+  } else if (act === 'sel') {
+    if (s.checked) return;
+    const f = el.dataset.f, v = el.dataset.v;
+    s.sel[f] = v;
+    if (f === 'g') {
+      const okP = v === 'PTC' ? PTC : v === 'IMV' ? IMV : v === 'INF' ? [] : FIN;
+      if (!okP.includes(s.sel.p)) s.sel.p = null;
+    }
+    render(true);
+  } else if (act === 'check' || act === 'giveup') {
+    check(act === 'giveup'); render(true);
+    const v = document.querySelector('.verdict'); if (v && v.scrollIntoView) v.scrollIntoView({block:'nearest', behavior:'smooth'});
+  } else if (act === 'next') {
+    if (s.idx + 1 < s.ids.length) { s.idx++; resetCard(); render(); }
+    else if (s.mode === 'day') { s.step = 3; render(); }
+    else { finish(); render(); }
+  } else if (act === 'show') { s.shown = true; render(true); }
+  else if (act === 'wrote') {
+    const id = DAYS[s.day - 1].write, v = el.dataset.ok;
+    if (v !== 'skip') { const w = P.writes[id] || [0, 0]; w[0]++; if (v === '1') w[1]++; P.writes[id] = w; }
+    finish(); render();
+  }
+});
+window.addEventListener('hashchange', () => { if (!S.sess) render(); });
+setInterval(() => {
+  const el = document.getElementById('clock'), s = S.sess;
+  if (!el || !s || s.step === 4) return;
+  el.textContent = clockText();
+  el.classList.toggle('over', s.mode === 'day' && Date.now() - s.start > 600000);
+}, 1000);
+
+function loadCards() {
+  cardErr = false;
+  fetch('cards.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(a => {
+    CARDS = a; BYID = {}; a.forEach(c => { BYID[c.id] = c; });
+    const s = S.sess;
+    if (s && s.ids) s.ids = s.ids.filter(id => BYID[id]);
+    if (s && s.step === 2) ensureCards();
+    render(true);
+  }).catch(() => { cardErr = true; render(true); });
+}
+
+render();
+loadCards();
+initSync();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+
+</script>
+</body>
+</html>
